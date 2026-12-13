@@ -77,6 +77,17 @@
     };
     root.UrinightApp = game;
 
+    // Android WebView (and mobile browsers) require a user gesture before any
+    // audio may play. Unlock on the very first touch anywhere - menu included -
+    // so the original ambient loops and sound effects start predictably.
+    var unlockOnFirstTouch = function () {
+      audio.unlock();
+      root.removeEventListener("pointerdown", unlockOnFirstTouch, true);
+      root.removeEventListener("touchstart", unlockOnFirstTouch, true);
+    };
+    root.addEventListener("pointerdown", unlockOnFirstTouch, true);
+    root.addEventListener("touchstart", unlockOnFirstTouch, true);
+
     renderer.load().then(function () {
       if (loading) loading.classList.add("hidden");
       if (game.state === "menu") {

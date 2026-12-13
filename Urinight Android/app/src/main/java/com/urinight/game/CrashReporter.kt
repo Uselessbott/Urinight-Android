@@ -12,6 +12,7 @@ import java.io.StringWriter
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.system.exitProcess
 
 /**
  * Minimal crash/diagnostic reporter.
@@ -50,7 +51,7 @@ object CrashReporter {
                 previous.uncaughtException(thread, error)
             } else {
                 android.os.Process.killProcess(android.os.Process.myPid())
-                kotlin.system.exitProcess(10)
+                exitProcess(10)
             }
         }
     }
