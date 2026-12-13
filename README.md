@@ -1,18 +1,20 @@
 # Urinight — ColorOS Landscape Remake
 
 A complete fan remake of **Urinight** (the GMTK Game Jam 2020 game by
-[Fupicat](https://fupicat.itch.io/)) rebuilt from this repository's original
-Godot assets, sounds and physics. It ships as:
+[Fupicat](https://fupicat.itch.io/)) rebuilt from the original Godot assets,
+sounds and physics. It ships as:
 
 * a **portable HTML5 game** in [`game/`](game) that runs in any modern browser,
   and
 * a **native Android wrapper** in [`Urinight Android/`](Urinight%20Android) that
   packages the exact same files in a landscape-only, fullscreen WebView app.
 
-The original Godot 3 project is left untouched at the repository root. The
-remake keeps its art (`img/`, `sfx/`, Ubuntu font) and ports the projectile
-mathematics from `scenes/inst/Piss.gd` / `PissSpawner.gd` into a shared,
-deterministic JavaScript engine used by both gameplay and the level validator.
+This repository is intentionally scoped to the Android app: it contains the
+game core that the APK packages, the native wrapper, the level tooling and CI.
+The original Godot project files are not included. Art, audio and the Ubuntu
+font live under `game/assets/`; the projectile mathematics from the original
+`Piss.gd` / `PissSpawner.gd` scripts is ported into a shared deterministic
+JavaScript engine used by both gameplay and the level validator.
 
 ---
 
@@ -250,34 +252,35 @@ so it can be used in CI.
 ## Project structure
 
 ```
-ColorOS/                          # original Godot 3 project (left intact)
-├── game/                         # portable remake — authoritative game core
+Urinight-Android/                  # repository root
+├── game/                          # portable game core (packaged into the APK)
 │   ├── index.html
-│   ├── levels.json               # generated + validated level data
-│   ├── css/style.css             # ColorOS-inspired landscape UI
+│   ├── levels.json                # generated + validated level data
+│   ├── css/style.css              # ColorOS-inspired landscape UI
 │   ├── js/
-│   │   ├── physics.js            # shared deterministic projectile engine
-│   │   ├── level-validator.js    # validateLevel() / checkSolution()
-│   │   ├── levels-data.js        # generated window.URINIGHT_LEVELS
-│   │   ├── audio.js              # original sfx + ambient loops
-│   │   ├── storage.js            # defensive localStorage progress
-│   │   ├── render.js             # canvas renderer + aim preview
-│   │   ├── ui.js                 # HUD, level select, modals
-│   │   ├── main.js               # UrinightGame state machine + input
-│   │   └── game.js               # bootstrap / Android back bridge
-│   └── assets/                   # copied original sprites, bg, ui, sfx, font
+│   │   ├── physics.js             # shared deterministic projectile engine
+│   │   ├── level-validator.js     # validateLevel() / checkSolution()
+│   │   ├── levels-data.js         # generated window.URINIGHT_LEVELS
+│   │   ├── audio.js               # original sfx + ambient loops
+│   │   ├── storage.js             # defensive localStorage progress
+│   │   ├── render.js              # canvas renderer + aim preview
+│   │   ├── ui.js                  # HUD, level select, modals
+│   │   ├── main.js                # UrinightGame state machine + input
+│   │   └── game.js                # bootstrap / Android back bridge
+│   └── assets/                    # sprites, backgrounds, UI, sfx, font
 ├── tools/
-│   ├── generate_levels.js        # generator + mandatory validation/repair
-│   └── validate_levels.js        # standalone re-validation
-├── levels.validation.log         # human-readable proof report
-├── build_android.sh              # validate + Gradle build helper
-├── Urinight Android/             # native Android wrapper
+│   ├── generate_levels.js         # generator + mandatory validation/repair
+│   └── validate_levels.js         # standalone re-validation
+├── levels.validation.log          # human-readable proof report
+├── build_android.sh               # validate + Gradle build helper
+├── .github/workflows/android.yml  # CI: validate levels + build debug APK
+├── Urinight Android/              # native Android wrapper
 │   ├── settings.gradle
 │   ├── build.gradle
 │   ├── gradle.properties
 │   ├── gradle/wrapper/gradle-wrapper.properties
 │   └── app/
-│       ├── build.gradle          # adds ../../game as an assets root
+│       ├── build.gradle           # adds ../../game as an assets root
 │       └── src/main/
 │           ├── AndroidManifest.xml
 │           ├── java/com/urinight/game/MainActivity.kt
@@ -403,5 +406,5 @@ node --check game/js/main.js    # syntax check
 * Original **Urinight** concept and assets: **Fupicat** (GMTK Game Jam 2020).
 * This remake: fan project, non-commercial.
 * Font: **Ubuntu** (Ubuntu Font Licence).
-* Backgrounds, sprites and sound effects are reused from the original repository
-  in `img/` and `sfx/` and copied into `game/assets/`.
+* Backgrounds, sprites and sound effects from the original game are bundled
+  under `game/assets/`.
