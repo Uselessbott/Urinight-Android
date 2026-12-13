@@ -7,16 +7,20 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.webkit.ConsoleMessage
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.ScrollView
+import android.widget.TextView
 
 /**
  * Urinight Android wrapper.
@@ -26,20 +30,32 @@ import android.webkit.WebViewClient
  * WebView gives us the canvas renderer, WebAudio, localStorage and touch input
  * without re-implementing any gameplay in Kotlin.
  *
- * Landscape is enforced twice:
- *   1. AndroidManifest sets android:screenOrientation="sensorLandscape".
- *   2. The game stage keeps a fixed 16:9 design and scales to fit, so even
- *      unusual aspect ratios / cutouts remain playable.
+ * Robustness notes (v2.0.1):
+ *  - every startup step is guarded, so a WebView/OEM failure shows a readable
+ *    error screen instead of a silent process death;
+ *  - a crashed renderer (WebView runs in a separate process on modern Android)
+ *    is recovered instead of taking the whole app down;
+ *  - JS errors are painted as a banner on top of the game and appended to
+ *    Download/Urinight-log.txt, so problems are visible without a PC.
  */
 class MainActivity : Activity() {
 
-    private lateinit var webView: WebView
+    private var webView: WebView? = null
     private var pageReady = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CrashReporter.log("MainActivity.onCreate")
+        try {
+            configureWindow()
+            setupWebView()
+        } catch (error: Throwable) {
+            showFatalScreen("Urinight could not start the WebView", error)
+        }
+    }
 
+    private fun configureWindow() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             window.attributes = window.attributes.apply {
@@ -48,8 +64,10 @@ class MainActivity : Activity() {
             }
         }
         enterImmersiveMode()
+    }
 
-        webView = WebView(this).apply {
+    private fun setupWebView() {
+        val view = WebView(this).apply {
             setBackgroundColor(Color.parseColor("#070D17"))
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
@@ -83,11 +101,13 @@ class MainActivity : Activity() {
             webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView?, url: String?) {
                     pageReady = true
+                    CrashReporter.log("Game page loaded: ${url ?: "unknown"}")
                     // Marks the DOM so CSS could add native-only tweaks later.
                     view?.evaluateJavascript(
                         "document.documentElement.classList.add('android-webview');",
                         null
                     )
+                    view?.let { installJsDiagnostics(it) }
                 }
 
                 override fun onReceivedError(
@@ -98,25 +118,94 @@ class MainActivity : Activity() {
                     // Only a main-frame failure is fatal; missing optional
                     // images/audio should not replace a playable game.
                     if (request?.isForMainFrame == true) {
-                        showAssetError(error?.description?.toString() ?: "unknown error")
+                        val detail = error?.description?.toString() ?: "unknown error"
+                        CrashReporter.log("Main frame failed to load: $detail")
+                        showAssetError(detail)
                     }
+                }
+
+                // WebView renders in a separate process. Without this override
+                // any renderer crash kills the hosting app, which is the most
+                // common reason a WebView app "opens and immediately closes".
+                override fun onRenderProcessGone(
+                    view: WebView?,
+                    detail: RenderProcessGoneDetail?
+                ): Boolean {
+                    CrashReporter.log(
+                        "WebView renderer process gone (crashed=${detail?.didCrash()})"
+                    )
+                    pageReady = false
+                    try {
+                        (view?.parent as? ViewGroup)?.removeView(view)
+                        view?.destroy()
+                    } catch (ignored: Throwable) {
+                    }
+                    webView = null
+                    try {
+                        setupWebView()
+                    } catch (error: Throwable) {
+                        showFatalScreen("Urinight could not restart the renderer", error)
+                    }
+                    return true
                 }
             }
 
             webChromeClient = object : WebChromeClient() {
                 override fun onConsoleMessage(message: ConsoleMessage): Boolean {
-                    Log.d(
-                        "UrinightWeb",
-                        "${message.message()} @ ${message.sourceId()}:${message.lineNumber()}"
-                    )
+                    val line = "${message.message()} @ ${message.sourceId()}:${message.lineNumber()}"
+                    Log.d("UrinightWeb", line)
+                    if (message.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                        CrashReporter.log("WebView console error", null, line)
+                    }
                     return true
                 }
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                WebView.setWebContentsDebuggingEnabled(true)
             }
 
             loadUrl(ASSET_URL)
         }
 
-        setContentView(webView)
+        webView = view
+        setContentView(view)
+    }
+
+    /**
+     * Paints uncaught JS errors as a banner and mirrors them into the log.
+     * A broken script otherwise looks like an unexplained blank screen.
+     */
+    private fun installJsDiagnostics(view: WebView) {
+        val script = """
+            (function () {
+              if (window.__urinightDiag) return;
+              window.__urinightDiag = true;
+              function show(text) {
+                try {
+                  var el = document.getElementById('__urinight_diag');
+                  if (!el) {
+                    el = document.createElement('div');
+                    el.id = '__urinight_diag';
+                    el.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;'
+                      + 'background:#8b1e1e;color:#fff;font:12px/1.45 monospace;padding:8px 12px;'
+                      + 'white-space:pre-wrap;max-height:45%;overflow:auto;';
+                    (document.body || document.documentElement).appendChild(el);
+                  }
+                  el.textContent += text + '\n';
+                } catch (e) {}
+              }
+              window.addEventListener('error', function (event) {
+                show('JS error: ' + (event.message || 'unknown')
+                  + (event.filename ? ' @ ' + event.filename + ':' + event.lineno : ''));
+              });
+              window.addEventListener('unhandledrejection', function (event) {
+                var reason = event.reason;
+                show('Promise rejection: ' + (reason && reason.message ? reason.message : reason));
+              });
+            })();
+        """.trimIndent()
+        view.evaluateJavascript(script, null)
     }
 
     /** Immersive sticky fullscreen; the stage draws its own UI safe areas. */
@@ -151,16 +240,15 @@ class MainActivity : Activity() {
      *   playing / failed / won -> level select
      *   level select            -> main menu
      *   anything else           -> finish the activity
-     *
-     * The JS helper returns a boolean: true when the game handled navigation.
      */
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        if (!pageReady) {
+        val view = webView
+        if (!pageReady || view == null) {
             super.onBackPressed()
             return
         }
-        webView.evaluateJavascript(
+        view.evaluateJavascript(
             "(function(){try{return (window.AndroidBack && window.AndroidBack()) ? 'true' : 'false';}" +
                 "catch(e){return 'false';}})()"
         ) { result ->
@@ -172,30 +260,58 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
-        if (pageReady) {
-            // Pause the active run immediately and show the in-game pause
-            // modal. (document.hidden stays false inside a WebView, so
-            // visibilitychange alone is not enough here.)
-            webView.evaluateJavascript(
+        val view = webView
+        if (pageReady && view != null) {
+            view.evaluateJavascript(
                 "(function(){try{if(window.UrinightApp){window.UrinightApp.pauseForApp();}}catch(e){}})();",
                 null
             )
         }
-        webView.onPause()
+        view?.onPause()
     }
 
     override fun onResume() {
         super.onResume()
         enterImmersiveMode()
-        webView.onResume()
+        webView?.onResume()
     }
 
     override fun onDestroy() {
-        if (::webView.isInitialized) {
-            webView.loadUrl("about:blank")
-            webView.destroy()
+        val view = webView
+        if (view != null) {
+            try {
+                view.loadUrl("about:blank")
+                view.destroy()
+            } catch (ignored: Throwable) {
+            }
         }
+        webView = null
         super.onDestroy()
+    }
+
+    /** Last-resort screen when even WebView creation fails. */
+    private fun showFatalScreen(title: String, error: Throwable?) {
+        CrashReporter.log(title, error)
+        val message = buildString {
+            append(title).append("\n\n")
+            if (error != null) append(Log.getStackTraceString(error)).append("\n\n")
+            append("A full log was written to Download/Urinight-log.txt.")
+        }
+        try {
+            val text = TextView(this).apply {
+                this.text = message
+                setTextColor(Color.parseColor("#DFE9F5"))
+                textSize = 12f
+                setPadding(48, 48, 48, 48)
+            }
+            val scroll = ScrollView(this).apply {
+                setBackgroundColor(Color.parseColor("#070D17"))
+                addView(text)
+            }
+            setContentView(scroll)
+        } catch (ignored: Throwable) {
+            CrashReporter.log("Could not display fatal screen", ignored)
+        }
     }
 
     /** Shown only if index.html itself could not be packaged/loaded. */
@@ -216,7 +332,7 @@ class MainActivity : Activity() {
               <p style="margin-top:12px;font-size:12px;opacity:.6">$detail</p>
             </div></body></html>
         """.trimIndent()
-        webView.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
+        webView?.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
     }
 
     companion object {
