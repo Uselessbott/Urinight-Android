@@ -68,6 +68,15 @@ jobs:
         with:
           gradle-version: "8.2"
 
+      # Keep the debug signing key stable across runs. Without this every
+      # CI run generates a new key, so installing a newer APK over an older
+      # one fails with INSTALL_FAILED_UPDATE_INCOMPATIBLE.
+      - name: Restore debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: urinight-debug-keystore-v1
+
       - name: Assemble debug APK
         working-directory: Urinight Android
         run: gradle assembleDebug --no-daemon --stacktrace
