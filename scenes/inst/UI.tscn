@@ -1,0 +1,156 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://sfx/Win.wav" type="AudioStream" id=1]
+[ext_resource path="res://scenes/inst/UI.gd" type="Script" id=2]
+[ext_resource path="res://img/ui/Patience.png" type="Texture" id=4]
+[ext_resource path="res://Font.tres" type="DynamicFont" id=5]
+[ext_resource path="res://img/ui/Go.png" type="Texture" id=6]
+[ext_resource path="res://img/ui/Stop.png" type="Texture" id=7]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource( 2 )
+
+[node name="Patience" type="TextureProgress" parent="."]
+modulate = Color( 1, 1, 1, 0.847059 )
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -486.0
+margin_top = -94.0
+margin_right = 486.0
+margin_bottom = -24.0
+value = 100.0
+texture_progress = ExtResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Timer" type="Timer" parent="Patience"]
+autostart = true
+
+[node name="Lives" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 41.1053
+margin_top = -145.856
+margin_right = 197.105
+margin_bottom = -99.856
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = ExtResource( 5 )
+text = "Lives: 10"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Concentration" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 41.1053
+margin_top = -984.856
+margin_right = 197.105
+margin_bottom = -938.856
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = ExtResource( 5 )
+text = "Concentration: 1"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Disposition" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 41.1053
+margin_top = -940.856
+margin_right = 344.105
+margin_bottom = -894.856
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = ExtResource( 5 )
+text = "Disposition: 1"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Pressure" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 41.1053
+margin_top = -894.856
+margin_right = 344.105
+margin_bottom = -848.856
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_fonts/font = ExtResource( 5 )
+text = "Pressure: 1"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 1 )
+
+[node name="Go" type="TextureButton" parent="."]
+margin_left = 820.116
+margin_top = 13.9476
+margin_right = 1009.12
+margin_bottom = 202.948
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Stop" type="TextureButton" parent="."]
+visible = false
+margin_left = 820.116
+margin_top = 13.9476
+margin_right = 1009.12
+margin_bottom = 202.948
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource( 7 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Gameover" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 0.843137 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="Gameover"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -419.5
+margin_top = -395.0
+margin_right = 419.5
+margin_bottom = 395.0
+custom_fonts/font = ExtResource( 5 )
+text = "YOU'VE WET YOURSELF"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Restart" type="Button" parent="Gameover"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -406.0
+margin_top = 416.5
+margin_right = 406.0
+margin_bottom = 487.5
+mouse_default_cursor_shape = 2
+custom_fonts/font = ExtResource( 5 )
+text = "Click here to restart"
+flat = true
+
+[connection signal="timeout" from="Patience/Timer" to="." method="_on_Timer_timeout"]
+[connection signal="pressed" from="Go" to="." method="_on_GoStop_pressed"]
+[connection signal="pressed" from="Stop" to="." method="_on_GoStop_pressed"]
+[connection signal="pressed" from="Gameover/Restart" to="." method="_on_Restart_pressed"]

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      No ActionBar, no title, transparent system bars and a dark window
+      background so the WebView canvas appears edge-to-edge in landscape.
+    -->
+    <style name="Theme.Urinight" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/urinight_bg</item>
+        <item name="android:colorBackground">@color/urinight_bg</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowDisablePreview">false</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/urinight_accent</item>
+    </style>
+</resources>

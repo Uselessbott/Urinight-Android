@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070d17">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Urinight</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <canvas id="arena" width="1280" height="720" aria-label="Urinight arena"></canvas>
+
+      <div id="uiLayer">
+        <!-- ============================ HUD ============================ -->
+        <section id="hud" class="hud hidden" aria-label="Game status">
+          <header class="topbar glass">
+            <button id="exitBtn" class="icon-btn exit" aria-label="Exit to level selection" title="Exit to levels">✕</button>
+
+            <div class="level-badge">
+              <span id="levelNumber" class="level-number">001</span>
+              <div class="level-copy">
+                <span id="levelName" class="level-name">Morning Relief</span>
+                <span id="levelTier" class="tier easy">EASY · BATHROOM</span>
+              </div>
+            </div>
+
+            <div class="stat-row" id="statRow">
+              <div class="stat" data-stat="concentration" role="slider" tabindex="0"
+                   aria-label="Concentration, fall speed" aria-valuemin="1" aria-valuemax="10" aria-valuenow="5">
+                <span class="stat-name">Concentration</span>
+                <div class="stat-control">
+                  <button class="step" data-delta="-1" aria-label="Decrease concentration">−</button>
+                  <span class="stat-value" data-value>5</span>
+                  <button class="step" data-delta="1" aria-label="Increase concentration">+</button>
+                </div>
+                <span class="stat-meter"><i data-meter></i></span>
+              </div>
+
+              <div class="stat" data-stat="disposition" role="slider" tabindex="0"
+                   aria-label="Disposition, launch distance" aria-valuemin="1" aria-valuemax="10" aria-valuenow="7">
+                <span class="stat-name">Disposition</span>
+                <div class="stat-control">
+                  <button class="step" data-delta="-1" aria-label="Decrease disposition">−</button>
+                  <span class="stat-value" data-value>7</span>
+                  <button class="step" data-delta="1" aria-label="Increase disposition">+</button>
+                </div>
+                <span class="stat-meter"><i data-meter></i></span>
+              </div>
+
+              <div class="stat" data-stat="pressure" role="slider" tabindex="0"
+                   aria-label="Pressure, spray dispersion" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+                <span class="stat-name">Pressure</span>
+                <div class="stat-control">
+                  <button class="step" data-delta="-1" aria-label="Decrease pressure">−</button>
+                  <span class="stat-value" data-value>1</span>
+                  <button class="step" data-delta="1" aria-label="Increase pressure">+</button>
+                </div>
+                <span class="stat-meter"><i data-meter></i></span>
+              </div>
+            </div>
+
+            <div class="patience-block">
+              <div class="patience-head">
+                <span>Patience</span>
+                <strong id="patienceValue">60s</strong>
+              </div>
+              <div class="patience-track"><div id="patienceFill" class="patience-fill"></div></div>
+              <div id="missChip" class="miss-chip">Drops lost <strong>0 / 9</strong></div>
+            </div>
+
+            <div class="lives" aria-label="Lives remaining">
+              <div id="livesHearts" class="lives-hearts">
+                <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+              </div>
+              <span class="lives-label">Lives</span>
+            </div>
+
+            <button id="resetBtn" class="icon-btn reset" aria-label="Reset the stream" title="Reset stream">↻</button>
+          </header>
+
+          <div id="aimHint" class="aim-hint">Drag left side to aim · pull for power</div>
+          <div id="fireHint" class="fire-hint"><span class="dot"></span><span>Tap right side</span><strong>to pee</strong></div>
+        </section>
+
+        <!-- ============================ MENU ============================ -->
+        <section id="menuScreen" class="screen menu-screen" aria-label="Main menu">
+          <div class="menu-content">
+            <img class="menu-logo" src="assets/img/ui/Logo.png" alt="Urinight">
+            <div class="menu-kicker">A tiny game about holding it in</div>
+            <h1 class="menu-title">Aim. Tune. <em>Relief.</em></h1>
+
+            <div class="menu-actions">
+              <button id="playBtn" class="btn primary" style="min-width:250px">▶&nbsp; Play</button>
+              <button id="levelsBtn" class="btn ghost" style="min-width:210px">Levels</button>
+            </div>
+
+            <div class="menu-badge"><span class="tick">✓</span><span id="verifiedBadge">150 / 150 levels verified solvable</span></div>
+
+            <div class="menu-settings">
+              <button id="soundToggle" class="toggle-pill" aria-pressed="true"><span class="mini-dot"></span>Sound <span class="state">On</span></button>
+              <button id="unlockToggle" class="toggle-pill" aria-pressed="false"><span class="mini-dot"></span>Unlock all <span class="state">Off</span></button>
+              <button id="resetProgress" class="toggle-pill" aria-label="Reset progress"><span class="mini-dot"></span>Reset progress</button>
+            </div>
+          </div>
+          <div class="menu-foot">Fan remake · Original game by Fupicat · ColorOS-inspired landscape edition</div>
+        </section>
+
+        <!-- ======================= LEVEL SELECT ======================== -->
+        <section id="levelSelectScreen" class="screen levels-screen hidden" aria-label="Level selection">
+          <div class="level-panel glass">
+            <div class="level-head">
+              <button id="backToMenu" class="icon-btn" aria-label="Back to main menu">‹</button>
+              <div class="level-heading">
+                <h1>Levels</h1>
+                <p>Pick an arena and hold it together</p>
+              </div>
+              <div class="head-progress">
+                <div class="hp-label"><span>Progress</span><strong id="progressText">0 / 150</strong></div>
+                <div class="hp-track"><div id="progressFill" class="hp-fill"></div></div>
+              </div>
+              <button id="openHelp" class="icon-btn" aria-label="How to play">?</button>
+            </div>
+
+            <div class="tabs" id="tierTabs">
+              <button class="tab active" data-tier="easy">Easy <span class="tab-count" data-count="easy">0/30</span></button>
+              <button class="tab" data-tier="medium">Medium <span class="tab-count" data-count="medium">0/50</span></button>
+              <button class="tab" data-tier="hard">Hard <span class="tab-count" data-count="hard">0/70</span></button>
+            </div>
+
+            <div id="levelGrid" class="level-grid"></div>
+
+            <div class="level-foot">
+              <button id="unlockAllBtn" class="unlock-note" aria-pressed="false" title="Toggle unlock all levels">
+                <span id="unlockMini" class="mini-toggle"></span>
+                <span>Unlock all levels</span>
+              </button>
+              <span id="pageInfo" class="page-info">Page 1 / 1</span>
+              <div class="page-buttons">
+                <button id="prevPage" class="page-btn" aria-label="Previous page">‹</button>
+                <button id="nextPage" class="page-btn" aria-label="Next page">›</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================== OVERLAY =========================== -->
+        <div id="overlay" class="overlay hidden" role="presentation">
+          <div id="modal" class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="modalX" class="modal-x" aria-label="Close and return to level select">✕</button>
+            <div id="modalIcon" class="modal-icon">!</div>
+            <h2 id="modalTitle">YOU'VE WET YOURSELF</h2>
+            <p id="modalMsg">Patience ran out.</p>
+            <div id="modalStats" class="modal-stats"></div>
+            <div class="modal-actions">
+              <button id="modalPrimary" class="btn primary">Retry</button>
+              <button id="modalSecondary" class="btn ghost">Level Select</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <div>Loading the facilities…</div>
+  </div>
+
+  <script src="js/levels-data.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/*
+ * Urinight bootstrap.
+ *
+ * Load order in index.html is: levels-data -> physics -> audio -> storage ->
+ * render -> ui -> game (this file) -> main (UrinightGame). We defer creation
+ * until the window "load" event so every dependency (and every image) is
+ * ready, independent of script ordering.
+ */
+(function (root) {
+  "use strict";
+
+  // Small polyfills for older Android WebViews (minSdk 24). The UI relies on
+  // padStart for level numbers; everything else targets Chrome 41+ APIs.
+  if (!String.prototype.padStart) {
+    String.prototype.padStart = function (targetLength, padString) {
+      var str = String(this);
+      var pad = padString === undefined ? " " : String(padString);
+      if (str.length >= targetLength || !pad.length) return str;
+      var fill = "";
+      while (fill.length < targetLength - str.length) fill += pad;
+      return fill.slice(0, targetLength - str.length) + str;
+    };
+  }
+
+  function boot() {
+    var stage = document.getElementById("stage");
+    var canvas = document.getElementById("arena");
+    var loading = document.getElementById("loading");
+
+    var levels = root.URINIGHT_LEVELS;
+    if (!levels || !levels.length) {
+      if (loading) {
+        loading.innerHTML = "<div>Level data could not be loaded.</div>" +
+          "<div style=\"font-size:12px;opacity:.6\">Re-run tools/generate_levels.js</div>";
+      }
+      return;
+    }
+
+    // Size the fixed 1280x720 stage to the largest 16:9 rectangle that fits,
+    // then let CSS transforms keep it crisp on high-DPI phones.
+    function fit() {
+      var w = root.innerWidth;
+      var h = root.innerHeight;
+      var scale = Math.min(w / 1280, h / 720);
+      stage.style.transform = "scale(" + scale + ")";
+      stage.style.width = "1280px";
+      stage.style.height = "720px";
+    }
+    fit();
+    root.addEventListener("resize", fit);
+    root.addEventListener("orientationchange", fit);
+
+    var audio = new root.UrinightAudio();
+    var store = new root.UrinightStore();
+    audio.setMuted(!!store.data.muted);
+    audio.unlock = (function (original) {
+      return function () {
+        original.call(audio);
+        // Ambient starts on the first gesture and is safe to re-call.
+        if (game && game.state === "menu") audio.startAmbient("city");
+      };
+    })(audio.unlock);
+
+    var renderer = new root.UrinightRender(canvas);
+    var game = new root.UrinightGame({
+      renderer: renderer,
+      audio: audio,
+      store: store
+    });
+
+    // Native Android wrapper bridge: MainActivity evaluates
+    // `window.AndroidBack()` on hardware back. Return a real boolean so the
+    // native side can distinguish "handled, stay open" from "let Android
+    // finish the activity".
+    root.AndroidBack = function () {
+      return !!game.handleBack();
+    };
+    root.UrinightApp = game;
+
+    renderer.load().then(function () {
+      if (loading) loading.classList.add("hidden");
+      if (game.state === "menu") {
+        game.ui.toast("Drag left to aim · tap right to pee", 3200);
+      }
+    });
+  }
+
+  if (document.readyState === "complete") {
+    boot();
+  } else {
+    root.addEventListener("load", boot);
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this);

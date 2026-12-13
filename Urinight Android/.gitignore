@@ -1,0 +1,14 @@
+# Gradle / Android Studio
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+
+# Generated wrapper JAR (binary); see build_android.sh / README.
+gradle/wrapper/gradle-wrapper.jar
+
+# Signed output
+*.jks
+*.keystore

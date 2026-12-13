@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.urinight.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.urinight.game'
+        minSdk 24
+        targetSdk 34
+        versionCode 20000
+        versionName '2.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    /*
+     * The portable game lives at the repository root in `game/`. Adding it as
+     * a second assets root means the exact same HTML/CSS/JS/image files are
+     * shipped in the APK without copying or symlinking:
+     *
+     *   game/index.html      -> assets/index.html
+     *   game/js/*.js         -> assets/js/*.js
+     *   game/assets/img/*    -> assets/assets/img/*
+     *
+     * MainActivity then loads file:///android_asset/index.html.
+     */
+    sourceSets {
+        main {
+            assets.srcDirs = ['src/main/assets', file("$rootDir/../game")]
+        }
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/*.kotlin_module', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+// No AndroidX/Compose dependencies: the wrapper is a single Activity + WebView.
+dependencies {
+}

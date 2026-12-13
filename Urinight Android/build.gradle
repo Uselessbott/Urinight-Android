@@ -1,0 +1,7 @@
+// Top-level build file for the Urinight Android wrapper.
+// The game data is NOT duplicated here: app/build.gradle adds the repository
+// root's `game/` folder as an extra assets source directory.
+plugins {
+    id 'com.android.application' version '8.2.2' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
+}

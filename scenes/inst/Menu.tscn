@@ -1,0 +1,117 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://img/bg/Night.png" type="Texture" id=1]
+[ext_resource path="res://Ubuntu-R.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://img/ui/Logo.png" type="Texture" id=3]
+[ext_resource path="res://img/ui/Tutorial.png" type="Texture" id=4]
+[ext_resource path="res://scenes/inst/Menu.gd" type="Script" id=5]
+[ext_resource path="res://img/ui/Go.png" type="Texture" id=6]
+[ext_resource path="res://FontSmall.tres" type="DynamicFont" id=7]
+
+[sub_resource type="DynamicFont" id=1]
+size = 70
+use_filter = true
+font_data = ExtResource( 2 )
+
+[node name="Menu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 5 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.568627, 0.568627, 0.568627, 1 )
+
+[node name="Gradient" type="TextureRect" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+texture = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Logo" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -353.0
+margin_top = -220.0
+margin_right = 353.0
+margin_bottom = -32.0
+texture = ExtResource( 3 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Play" type="Button" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -80.5
+margin_top = 90.0
+margin_right = 80.5
+margin_bottom = 176.0
+mouse_default_cursor_shape = 2
+custom_colors/font_color_disabled = Color( 0, 0, 0, 1 )
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+custom_colors/font_color_hover = Color( 0, 0, 0, 1 )
+custom_colors/font_color_pressed = Color( 0, 0, 0, 1 )
+custom_fonts/font = SubResource( 1 )
+text = "Play"
+flat = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Language" type="Button" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 30.0
+margin_top = -65.0
+margin_right = 248.0
+margin_bottom = -26.0
+mouse_default_cursor_shape = 2
+custom_fonts/font = ExtResource( 7 )
+text = "Language"
+flat = true
+align = 0
+
+[node name="Tutorial" type="TextureRect" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -512.0
+margin_top = -512.0
+margin_right = 512.0
+margin_bottom = 512.0
+texture = ExtResource( 4 )
+
+[node name="Go" type="Sprite" parent="Tutorial"]
+position = Vector2( 966.652, 339.804 )
+scale = Vector2( 0.543181, 0.543181 )
+texture = ExtResource( 6 )
+
+[node name="Play2" type="Button" parent="Tutorial"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -346.5
+margin_top = -86.0
+margin_right = 346.5
+mouse_default_cursor_shape = 2
+custom_fonts/font = SubResource( 1 )
+text = "Click here to play"
+flat = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[connection signal="pressed" from="Play" to="." method="_on_Play_pressed"]
+[connection signal="pressed" from="Language" to="." method="_on_Language_pressed"]
+[connection signal="pressed" from="Tutorial/Play2" to="." method="_on_Play2_pressed"]

@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+
+[deps]
+
+files=[ "res://urinight.en.translation", "res://urinight.pt.translation" ]
+
+source_file="res://urinight.csv"
+dest_files=[ "res://urinight.en.translation", "res://urinight.pt.translation" ]
+
+[params]
+
+compress=true
+delimiter=0
