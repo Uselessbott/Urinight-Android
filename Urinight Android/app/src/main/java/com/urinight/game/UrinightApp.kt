@@ -1,6 +1,7 @@
 package com.urinight.game
 
 import android.app.Application
+import android.content.pm.ApplicationInfo
 
 /**
  * Installs the crash reporter as early as possible so even a failure while
@@ -10,6 +11,13 @@ class UrinightApp : Application() {
     override fun onCreate() {
         super.onCreate()
         CrashReporter.install(this)
-        CrashReporter.log("Application.onCreate (debug=${(applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0})")
+        val debuggable = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val version = try {
+            @Suppress("DEPRECATION")
+            packageManager.getPackageInfo(packageName, 0).versionName ?: "?"
+        } catch (ignored: Throwable) {
+            "?"
+        }
+        CrashReporter.log("Application.onCreate version=$version (debug=$debuggable)")
     }
 }

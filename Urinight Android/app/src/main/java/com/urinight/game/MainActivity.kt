@@ -63,7 +63,9 @@ class MainActivity : Activity() {
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         }
-        enterImmersiveMode()
+        // NOTE: immersive mode is applied *after* setContentView. Asking for
+        // window.insetsController before the decor view exists throws a
+        // NullPointerException inside PhoneWindow on several OEM builds.
     }
 
     private fun setupWebView() {
@@ -170,6 +172,8 @@ class MainActivity : Activity() {
 
         webView = view
         setContentView(view)
+        // The decor view now exists, so insets controller access is safe.
+        enterImmersiveMode()
     }
 
     /**
@@ -208,17 +212,33 @@ class MainActivity : Activity() {
         view.evaluateJavascript(script, null)
     }
 
-    /** Immersive sticky fullscreen; the stage draws its own UI safe areas. */
+    /**
+     * Immersive sticky fullscreen. Uses the modern insets controller when it
+     * is available and silently falls back to the legacy flags otherwise -
+     * some OEM builds throw from getInsetsController() even after the decor
+     * view exists, so this must never be allowed to crash the activity.
+     */
     private fun enterImmersiveMode() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            window.setDecorFitsSystemWindows(false)
-            window.insetsController?.let { controller ->
-                controller.hide(WindowInsets.Type.systemBars())
-                controller.systemBarsBehavior =
-                    WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            try {
+                window.setDecorFitsSystemWindows(false)
+                val controller = window.insetsController
+                if (controller != null) {
+                    controller.hide(WindowInsets.Type.systemBars())
+                    controller.systemBarsBehavior =
+                        WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    return
+                }
+            } catch (ignored: Throwable) {
+                // Fall through to the legacy flags below.
             }
-        } else {
-            @Suppress("DEPRECATION")
+        }
+        applyLegacyImmersiveFlags()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun applyLegacyImmersiveFlags() {
+        try {
             window.decorView.systemUiVisibility = (
                 View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                     or View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -227,6 +247,7 @@ class MainActivity : Activity() {
                     or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                     or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                 )
+        } catch (ignored: Throwable) {
         }
     }
 
