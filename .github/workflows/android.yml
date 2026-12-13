@@ -58,14 +58,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-
+      # The ubuntu-latest runner already ships the Android SDK (including
+      # platform 34 and build-tools 34). Do NOT use android-actions/setup-android
+      # here: its v3 release tries to install the removed legacy "tools"
+      # package and fails on the current runner image. AGP can also download
+      # any missing SDK component automatically with the pre-accepted licenses.
       - name: Set up Gradle 8.2
         uses: gradle/actions/setup-gradle@v4
         with:
