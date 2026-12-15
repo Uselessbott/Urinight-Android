@@ -9,7 +9,8 @@
   var TIERS = {
     easy: { lo: 1, hi: 30, label: "Easy" },
     medium: { lo: 31, hi: 80, label: "Medium" },
-    hard: { lo: 81, hi: 150, label: "Hard" }
+    hard: { lo: 81, hi: 120, label: "Hard" },
+    expert: { lo: 121, hi: 150, label: "Expert" }
   };
   var PAGE_SIZE = 20;
 
@@ -17,7 +18,7 @@
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
   function tierOf(id) {
-    return id <= 30 ? "easy" : id <= 80 ? "medium" : "hard";
+    return id <= 30 ? "easy" : id <= 80 ? "medium" : id <= 120 ? "hard" : "expert";
   }
 
   function UrinightUI(game) {
@@ -363,12 +364,13 @@
     var counts = {
       easy: store.completedInTier(1, 30),
       medium: store.completedInTier(31, 80),
-      hard: store.completedInTier(81, 150)
+      hard: store.completedInTier(81, 120),
+      expert: store.completedInTier(121, 150)
     };
     Array.prototype.slice.call(this.el.tierTabs.querySelectorAll("[data-count]")).forEach(function (el) {
       var key = el.getAttribute("data-count");
-      var max = key === "easy" ? 30 : key === "medium" ? 50 : 70;
-      el.textContent = counts[key] + "/" + max;
+      var max = key === "easy" ? 30 : key === "medium" ? 50 : key === "hard" ? 40 : 30;
+      el.textContent = (counts[key] || 0) + "/" + max;
     });
   };
 

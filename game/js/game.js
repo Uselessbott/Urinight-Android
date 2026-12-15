@@ -36,13 +36,13 @@
       return;
     }
 
-    // Fill the whole screen edge-to-edge (no letterbox/pillarbox). We scale the
-    // fixed 1280x720 world to COVER the viewport; on non-16:9 phones this crops
-    // a little at the edges instead of showing black bars.
+    // Fit the full 1280x720 arena with ZERO cropping. `min` guarantees the
+    // whole HUD/character/toilet is visible on any landscape aspect ratio.
+    // The page background fills any side/top gutters on ultra-wide/tall screens.
     function fit() {
       var w = root.innerWidth || document.documentElement.clientWidth || 1280;
       var h = root.innerHeight || document.documentElement.clientHeight || 720;
-      var scale = Math.max(w / 1280, h / 720);
+      var scale = Math.min(w / 1280, h / 720);
       stage.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
       stage.style.width = "1280px";
       stage.style.height = "720px";

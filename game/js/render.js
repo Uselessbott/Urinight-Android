@@ -106,9 +106,6 @@
     this.drawObstacles(state);
     this.drawToilet(state);
     this.drawCharacter(state);
-    if (state.state === "playing" && !state.streaming && !state.paused) {
-      this.drawAimPreview(state);
-    }
     this.drawDrops(state);
     this.drawParticles(state);
     this.drawVignette(state);
@@ -210,49 +207,46 @@
     var y = obs.y - obs.h / 2;
     ctx.save();
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+    // Simple shadow.
+    ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
     ctx.beginPath();
-    ctx.ellipse(obs.x, Math.min(GROUND + 2, y + obs.h + 8), obs.w * 0.62, 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(obs.x, Math.min(GROUND + 2, y + obs.h + 6), obs.w * 0.58, 6, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    var top, bottom, edge;
+    // Neutral, hand-drawn-feeling silhouettes (no neon/blue pill placeholders).
+    var fill, stroke;
     if (obs.visual === "trunk") {
-      top = "#6b4a32"; bottom = "#3b2618"; edge = "rgba(255, 206, 150, 0.25)";
+      fill = "#5a3f2a"; stroke = "#24160f";
     } else if (obs.visual === "ridge") {
-      top = "#4e5272"; bottom = "#23253b"; edge = "rgba(198, 205, 255, 0.25)";
-    } else if (obs.visual === "platform") {
-      top = "rgba(76, 140, 210, 0.9)"; bottom = "rgba(24, 66, 117, 0.9)"; edge = "rgba(180, 230, 255, 0.5)";
-    } else if (obs.visual === "mover") {
-      top = "rgba(41, 196, 156, 0.95)"; bottom = "rgba(8, 111, 91, 0.95)"; edge = "rgba(189, 255, 232, 0.65)";
-    } else if (obs.visual === "glass") {
-      top = "rgba(150, 220, 255, 0.35)"; bottom = "rgba(56, 111, 155, 0.35)"; edge = "rgba(220, 250, 255, 0.65)";
+      fill = "#5b6072"; stroke = "#2a2d38";
+    } else if (obs.visual === "platform" || obs.visual === "mover" || obs.visual === "glass") {
+      fill = "#dfe7ee"; stroke = "#3a4652";
     } else {
-      top = "#42566d"; bottom = "#223245"; edge = "rgba(172, 216, 255, 0.28)";
+      fill = "#6b7683"; stroke = "#2d343d";
     }
 
-    var g = ctx.createLinearGradient(0, y, 0, y + obs.h);
-    g.addColorStop(0, top);
-    g.addColorStop(1, bottom);
-    ctx.fillStyle = g;
-    roundRect(ctx, x, y, obs.w, obs.h, Math.min(12, obs.w * 0.25));
+    ctx.fillStyle = fill;
+    roundRect(ctx, x, y, obs.w, obs.h, Math.min(8, obs.w * 0.2));
     ctx.fill();
-
-    ctx.strokeStyle = edge;
-    ctx.lineWidth = obs.visual === "glass" ? 2 : 1.5;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 3;
     ctx.stroke();
 
+    // Subtle inner line for platforms (keeps them readable, not flashy).
     if (obs.visual === "platform" || obs.visual === "mover" || obs.visual === "glass") {
-      ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
-      roundRect(ctx, x + 5, y + 4, Math.max(0, obs.w - 10), Math.max(2, obs.h * 0.18), 4);
-      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.55)";
+      ctx.lineWidth = 2;
+      roundRect(ctx, x + 4, y + 4, Math.max(0, obs.w - 8), Math.max(0, obs.h - 8), Math.max(2, Math.min(6, obs.w * 0.15)));
+      ctx.stroke();
     }
     if (obs.motion) {
-      ctx.fillStyle = "rgba(190, 255, 238, 0.85)";
+      // small motion hint dots (subtle).
+      ctx.fillStyle = "rgba(40,50,60,0.55)";
       for (var i = 0; i < 3; i++) {
-        var dot = 0.5 + 0.5 * Math.sin((elapsed || 0) * 3 + i * 2);
-        ctx.globalAlpha = 0.35 + dot * 0.5;
+        var dot = 0.5 + 0.5 * Math.sin((elapsed || 0) * 2.2 + i * 2);
+        ctx.globalAlpha = 0.25 + dot * 0.35;
         ctx.beginPath();
-        ctx.arc(x + obs.w * (0.28 + i * 0.22), y + obs.h / 2, 2.4, 0, Math.PI * 2);
+        ctx.arc(x + obs.w * (0.28 + i * 0.22), y + obs.h / 2, 2.2, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -393,33 +387,31 @@
   };
 
   /*
-   * The arrow is the aiming reticle *and* the power grip:
-   *  - it starts at the nozzle and points exactly where the stream will go;
-   *  - its length, head size and colour encode power;
-   *  - dragging it adjusts force only (handled in main.js).
-   * It is deliberately thick so it is easy to grab on a phone.
+   * Wide power/aim arrow. It is rigidly coupled to the upper-body angle but
+   * rendered as a SEPARATE indicator (offset forward from the nozzle) so it
+   * never covers the character's torso. No dotted trajectory is drawn.
    */
   Renderer.prototype.drawAimArrow = function (origin, aim) {
     var ctx = this.ctx;
     var rad = UrinightPhysics.deg2rad(aim.angle);
     var ux = Math.cos(rad), uy = Math.sin(rad);
     var len = this.arrowLength(aim.force);
-    var startX = origin.x + ux * 6;
-    var startY = origin.y + uy * 6;
-    var tipX = origin.x + ux * len;
-    var tipY = origin.y + uy * len;
+    // Start well in front of the body so the arrow never sits on the torso.
+    var startOff = 34;
+    var startX = origin.x + ux * startOff;
+    var startY = origin.y + uy * startOff;
+    var tipX = origin.x + ux * (startOff + len);
+    var tipY = origin.y + uy * (startOff + len);
     var t = clamp((aim.force - 0.32) / 0.68, 0, 1);
     var endR = Math.round(lerp(126, 255, t));
     var endG = Math.round(lerp(245, 214, t));
     var endB = Math.round(lerp(200, 120, t));
 
-    // The head grows with power; the shaft stops under it so every round cap
-    // stays hidden and the very point of the arrow is the measured tip.
     var headLen = this.arrowHeadLength(aim.force);
     var headHalf = 28 + t * 8;
-    var shaftLen = Math.max(0, len - headLen + 10);
-    var shaftX = origin.x + ux * shaftLen;
-    var shaftY = origin.y + uy * shaftLen;
+    var shaftEnd = startOff + Math.max(0, len - headLen + 10);
+    var shaftX = origin.x + ux * shaftEnd;
+    var shaftY = origin.y + uy * shaftEnd;
 
     ctx.save();
     ctx.lineCap = "round";
@@ -451,7 +443,7 @@
     ctx.lineTo(shaftX, shaftY);
     ctx.stroke();
 
-    // Inner highlight gives the shaft a rounded, grip-able look.
+    // Inner highlight.
     ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
     ctx.lineWidth = 6;
     ctx.beginPath();
@@ -459,7 +451,7 @@
     ctx.lineTo(shaftX, shaftY);
     ctx.stroke();
 
-    // Big arrow head; its point sits exactly at the measured tip.
+    // Big arrow head.
     ctx.translate(tipX, tipY);
     ctx.rotate(rad);
 
@@ -485,67 +477,7 @@
     ctx.restore();
   };
 
-  Renderer.prototype.getPreview = function (state) {
-    var key = [
-      state.level.id,
-      state.stats.concentration,
-      state.stats.disposition,
-      state.stats.pressure,
-      state.aim.angle.toFixed(2),
-      state.aim.force.toFixed(2),
-      state.elapsed.toFixed(1)
-    ].join("|");
-    if (key === this.previewKey && this.preview) return this.preview;
-    var origin = UrinightPhysics.peeOrigin(state.level.character);
-    var shot = UrinightPhysics.simulateShot({
-      origin: origin,
-      toilet: state.level.toilet,
-      obstacles: state.level.obstacles || [],
-      angle: state.aim.angle,
-      force: state.aim.force,
-      concentration: state.stats.concentration,
-      disposition: state.stats.disposition,
-      pressure: 1,
-      sweptMotion: false,
-      motionTime: state.elapsed,
-      recordPath: true
-    });
-    this.previewKey = key;
-    this.preview = shot;
-    return shot;
-  };
-
-  Renderer.prototype.drawAimPreview = function (state) {
-    var shot = this.getPreview(state);
-    if (!shot || !shot.path || shot.path.length < 2) return;
-    var ctx = this.ctx;
-    var path = shot.path;
-    var color = shot.hit ? "rgba(92, 255, 187, 0.9)" : "rgba(210, 235, 255, 0.55)";
-    ctx.save();
-    for (var i = 4; i < path.length; i += 4) {
-      var p = path[i];
-      var a = 0.18 + 0.5 * (1 - i / path.length);
-      ctx.globalAlpha = a;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, shot.hit ? 3.1 : 2.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    var end = path[path.length - 1];
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(end.x, end.y, shot.hit ? 10 : 6, 0, Math.PI * 2);
-    ctx.stroke();
-    if (shot.hit) {
-      ctx.fillStyle = "rgba(92, 255, 187, 0.95)";
-      ctx.beginPath();
-      ctx.arc(end.x, end.y, 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  };
+  Renderer.prototype.getPreview = function () { return null; };
 
   Renderer.prototype.drawDrops = function (state) {
     var ctx = this.ctx;

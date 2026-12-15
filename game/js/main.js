@@ -622,8 +622,11 @@
     var along = dx * ux + dy * uy;
     var perp = Math.abs(dx * uy - dy * ux);
     var len = this.renderer.arrowLength(this.aim.force);
-    var headBase = len - this.renderer.arrowHeadLength(this.aim.force) - 6;
-    if (along <= 18 || along > len + 14) return false;
+    // Arrow is rendered starting at an offset (34px) from the nozzle so it
+    // doesn't cover the body; match hit testing to that visible band.
+    var startOff = 34;
+    var headBase = startOff + len - this.renderer.arrowHeadLength(this.aim.force) - 6;
+    if (along <= startOff - 8 || along > startOff + len + 14) return false;
     return perp < (along > headBase ? 48 : 26);
   };
 

@@ -138,62 +138,82 @@ function looksClear(obs, char, toilet, origin) {
 function difficultyFor(id) {
   if (id <= 30) return "easy";
   if (id <= 80) return "medium";
-  return "hard";
+  if (id <= 120) return "hard";
+  return "expert";
 }
 
 function themeFor(id) {
+  // Cycle themes across tiers so visuals stay varied (bathroom/forest/moon).
   if (id <= 30) return "bathroom";
-  if (id <= 80) return "forest";
-  return "moon";
+  if (id <= 55) return "forest";
+  if (id <= 80) return "bathroom";
+  if (id <= 100) return "moon";
+  if (id <= 120) return "forest";
+  if (id <= 135) return "moon";
+  return "bathroom";
 }
 
 function buildBaseLevel(id) {
   const rng = makeRng(0x5eed0000 + id * 7919);
   const difficulty = difficultyFor(id);
   const theme = themeFor(id);
-  const tierIndex = id - (difficulty === "easy" ? 1 : difficulty === "medium" ? 31 : 81);
+  const tierIndex = id - (difficulty === "easy" ? 1 : difficulty === "medium" ? 31 : difficulty === "hard" ? 81 : 121);
 
   let charX, toiletX, toiletY, toiletW, toiletH, patience, targetHits, missLimit, maxDrops;
   let cMin, cMax, dMin, dMax, pMax;
 
   if (difficulty === "easy") {
-    charX = 190 + rng.range(0, 80);
-    toiletX = 650 + (id % 8) * 22 + rng.range(0, 50);
-    toiletY = 560 + rng.range(0, 40);
-    toiletW = 230 + rng.range(0, 80);
-    toiletH = 120 + rng.range(0, 30);
-    patience = 52 + rng.range(0, 18);
+    charX = 170 + rng.range(0, 140);
+    toiletX = 620 + rng.range(0, 220);
+    toiletY = 500 + rng.range(0, 110);
+    toiletW = 220 + rng.range(0, 100);
+    toiletH = 118 + rng.range(0, 36);
+    patience = 45 + rng.range(0, 15); // 45-60
     targetHits = 8 + (id % 5);
     missLimit = 8 + (id % 3);
     maxDrops = targetHits + 14;
     cMin = 1; cMax = 10; dMin = 2; dMax = 10; pMax = 10;
   } else if (difficulty === "medium") {
-    charX = 170 + rng.range(0, 140);
-    toiletX = 820 + rng.range(0, 190);
-    toiletY = 500 + rng.range(0, 90);
-    toiletW = 155 + rng.range(0, 65);
-    toiletH = 88 + rng.range(0, 32);
-    patience = 36 + rng.range(0, 15);
+    charX = 150 + rng.range(0, 170);
+    toiletX = 760 + rng.range(0, 280);
+    toiletY = 430 + rng.range(0, 170);
+    toiletW = 150 + rng.range(0, 80);
+    toiletH = 86 + rng.range(0, 38);
+    patience = 30 + rng.range(0, 15); // 30-45
     targetHits = 12 + (id % 5);
     missLimit = 5 + (id % 3);
     maxDrops = targetHits + 12;
     cMin = 1; cMax = 10; dMin = 3; dMax = 10; pMax = 8;
-  } else {
-    charX = 160 + rng.range(0, 160);
-    toiletX = 980 + rng.range(0, 170);
-    toiletY = 450 + rng.range(0, 120);
-    toiletW = 110 + rng.range(0, 55);
-    toiletH = 72 + rng.range(0, 28);
-    patience = 23 + rng.range(0, 12);
+  } else if (difficulty === "hard") {
+    charX = 140 + rng.range(0, 190);
+    toiletX = 900 + rng.range(0, 260);
+    toiletY = 390 + rng.range(0, 200);
+    toiletW = 110 + rng.range(0, 60);
+    toiletH = 70 + rng.range(0, 32);
+    patience = 20 + rng.range(0, 10); // 20-30
     targetHits = 16 + (id % 7);
     missLimit = 3 + (id % 3);
     maxDrops = targetHits + 10;
     cMin = 1; cMax = 10; dMin = 4; dMax = 10; pMax = 6;
+  } else {
+    // Expert
+    charX = 130 + rng.range(0, 200);
+    toiletX = 980 + rng.range(0, 200);
+    toiletY = 360 + rng.range(0, 240);
+    toiletW = 96 + rng.range(0, 48);
+    toiletH = 62 + rng.range(0, 28);
+    patience = 12 + rng.range(0, 13); // 12-25
+    targetHits = 18 + (id % 7);
+    missLimit = 2 + (id % 2);
+    maxDrops = targetHits + 9;
+    cMin = 1; cMax = 10; dMin = 5; dMax = 10; pMax = 5;
   }
 
-  // Keep the bowl inside the arena and above the floor.
-  toiletY = clamp(toiletY, 430, GROUND - toiletH / 2 - 8);
-  toiletX = clamp(toiletX, charX + 360, Physics.WORLD.width - toiletW / 2 - 24);
+  // Keep the bowl inside the arena and above the floor (varied elevations).
+  var minY = difficulty === "easy" ? 430 : (difficulty === "medium" ? 360 : 320);
+  toiletY = clamp(toiletY, minY, GROUND - toiletH / 2 - 8);
+  var minGap = difficulty === "easy" ? 320 : (difficulty === "medium" ? 360 : 420);
+  toiletX = clamp(toiletX, charX + minGap, Physics.WORLD.width - toiletW / 2 - 24);
 
   const character = { x: round1(charX), y: GROUND, scale: 1 };
   const toilet = {
@@ -237,34 +257,34 @@ function buildBaseLevel(id) {
       pushObstacle(rect(x, y, w, h, theme === "forest" ? "platform" : theme === "moon" ? "platform" : "glass"));
     }
   } else {
-    // Hard: tall cliff + floating block + a genuinely moving platform.
-    const wallHeight = 180 + rng.range(0, 150);
-    const wallWidth = 38 + rng.range(0, 26);
-    const wallX = charX + dx * rng.range(0.30, 0.46);
+    // Hard/Expert: tall cliff + floating block + a genuinely moving platform.
+    const wallHeight = 170 + rng.range(0, 170) + (difficulty === "expert" ? 30 : 0);
+    const wallWidth = 38 + rng.range(0, 28);
+    const wallX = charX + dx * rng.range(0.28, 0.46);
     pushObstacle(rect(wallX, GROUND - wallHeight / 2, wallWidth, wallHeight,
       theme === "forest" ? "trunk" : theme === "moon" ? "ridge" : "wall"));
 
-    const fw = 90 + rng.range(0, 100);
-    const fh = 26 + rng.range(0, 18);
-    pushObstacle(rect(charX + dx * rng.range(0.54, 0.68), 360 + rng.range(0, 120), fw, fh,
+    const fw = 90 + rng.range(0, 110);
+    const fh = 24 + rng.range(0, 20);
+    pushObstacle(rect(charX + dx * rng.range(0.52, 0.72), 330 + rng.range(0, 150), fw, fh,
       theme === "moon" ? "platform" : "platform"));
 
     const moving = {
       axis: rng.chance(0.65) ? "x" : "y",
-      amplitude: 45 + rng.range(0, 70),
-      period: 4.5 + rng.range(0, 4),
+      amplitude: 45 + rng.range(0, 80),
+      period: 4.2 + rng.range(0, 4.2),
       phase: rng.range(0, 1)
     };
-    const mw = 76 + rng.range(0, 70);
+    const mw = 76 + rng.range(0, 80);
     const mh = 24 + rng.range(0, 16);
-    const mx = charX + dx * rng.range(0.48, 0.72);
-    const my = 410 + rng.range(0, 100);
+    const mx = charX + dx * rng.range(0.46, 0.74);
+    const my = 380 + rng.range(0, 140);
     pushObstacle(rect(mx, my, mw, mh, "mover", moving));
 
-    // Occasionally add a ground-level bush to punish flat shots.
-    if (id % 3 === 0) {
-      pushObstacle(circle(charX + dx * rng.range(0.4, 0.6), GROUND - 14,
-        20 + rng.range(0, 18), theme === "forest" ? "bush" : "rock"));
+    // Occasionally add a ground-level bush/rock to punish flat shots.
+    if (id % 2 === 0) {
+      pushObstacle(circle(charX + dx * rng.range(0.38, 0.62), GROUND - 14,
+        20 + rng.range(0, 20), theme === "forest" ? "bush" : (theme === "moon" ? "crater" : "rock")));
     }
   }
 
@@ -473,7 +493,8 @@ function main() {
     difficultyCounts: {
       easy: levels.filter(l => l.difficulty === "easy").length,
       medium: levels.filter(l => l.difficulty === "medium").length,
-      hard: levels.filter(l => l.difficulty === "hard").length
+      hard: levels.filter(l => l.difficulty === "hard").length,
+      expert: levels.filter(l => l.difficulty === "expert").length
     },
     themeCounts: {
       bathroom: levels.filter(l => l.theme === "bathroom").length,

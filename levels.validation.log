@@ -1,158 +1,158 @@
 Urinight - mandatory level solvability report
-Generated: 2026-12-13T05:38:33.393Z
+Generated: 2026-12-15T04:17:21.397Z
 Physics: Godot-derived gravity=980*salt, impulse speed=(220+72*(D-1))*force, spread=(P-1)*0.85deg
 Validator: Concentration x Disposition x force x ballistic angle, swept moving obstacles, toilet sensor AABB
 
-[001] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-14.27deg  checks=1  Morning Relief
-[002] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-17.61deg  checks=1  Marble Rush
-[003] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-22.63deg  checks=1  Steamy Start
-[004] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-19.28deg  checks=1  Towel Trouble
-[005] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-20.88deg  checks=1  Tap Dance
-[006] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-27.63deg  checks=1  Brush By
-[007] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-32.41deg  checks=1  Soap Sprint
-[008] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-21.46deg  checks=1  Mirror Aim
-[009] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-18.00deg  checks=1  Ceramic Curve
-[010] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-21.12deg  checks=1  Bathroom Break
-[011] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-22.30deg  checks=1  Plumbing Lesson
-[012] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-20.45deg  checks=1  Water Pressure
-[013] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-29.11deg  checks=1  Sink or Swim
-[014] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-23.98deg  checks=1  Porcelain Path
-[015] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-28.26deg  checks=1  Shower Thought
-[016] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-19.07deg  checks=1  Toothbrush Timing
-[017] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-21.04deg  checks=1  Drain the Pain
-[018] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-15.29deg  checks=1  Tile Trial
-[019] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-23.66deg  checks=1  Loo Lullaby
-[020] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-22.90deg  checks=1  Flush Forward
-[021] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-24.77deg  checks=1  Bubble Trouble
-[022] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-24.72deg  checks=1  Rinse and Repeat
-[023] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-21.83deg  checks=1  Slippery Slope
-[024] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-18.35deg  checks=1  Cabinet Clearance
-[025] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-17.19deg  checks=1  Mint Condition
-[026] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-18.90deg  checks=1  Glass Half Full
-[027] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-21.51deg  checks=1  Rubber Duck
-[028] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-25.07deg  checks=1  Steam Rising
-[029] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-20.98deg  checks=1  Bath Mat Bounce
-[030] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-21.83deg  checks=1  Last Drop
-[031] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.00deg  checks=1  Wilderness Break
-[032] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-21.34deg  checks=1  Leaf It Be
-[033] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.53deg  checks=1  Bark and Bite
-[034] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-72.44deg  checks=4  Mossy Aim
-[035] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-20.25deg  checks=1  Fern Gully
-[036] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-69.01deg  checks=4  Canopy Curve
-[037] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-31.38deg  checks=1  Pine Pitch
-[038] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-18.32deg  checks=1  Beaver Dam
-[039] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-73.31deg  checks=4  River Bend
-[040] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-20.93deg  checks=1  Mushroom Mile
-[041] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-27.92deg  checks=1  Clearing Shot
-[042] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-28.53deg  checks=1  Thicket Trick
-[043] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-67.20deg  checks=4  Root Canal
-[044] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.74deg  checks=1  Fallen Log
-[045] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-28.58deg  checks=1  Bushwhacker
-[046] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-69.06deg  checks=4  Deer Trail
-[047] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-69.84deg  checks=4  Acorn Arc
-[048] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-69.69deg  checks=4  Woodland Whiz
-[049] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-24.37deg  checks=1  Sap Time
-[050] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-20.12deg  checks=1  Branch Manager
-[051] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-25.93deg  checks=1  Forest Floor
-[052] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-23.52deg  checks=1  Campfire Call
-[053] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-18.66deg  checks=1  Trail Mix
-[054] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-70.41deg  checks=4  Oak Alley
-[055] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-21.17deg  checks=1  Cedar Swing
-[056] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-21.55deg  checks=1  Birch Please
-[057] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-23.24deg  checks=1  Puddle Jump
-[058] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-17.11deg  checks=1  Grove Groove
-[059] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-26.43deg  checks=1  Stump Session
-[060] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.32deg  checks=2  Wild Fern
-[061] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-21.74deg  checks=1  Nettle Nudge
-[062] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-70.99deg  checks=4  Clover Cover
-[063] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-27.60deg  checks=1  Moss Boss
-[064] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-20.93deg  checks=1  Pebble Path
-[065] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-25.62deg  checks=1  Stream Line
-[066] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-71.81deg  checks=4  Valley Vault
-[067] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-67.35deg  checks=4  Ridge Runner
-[068] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-29.41deg  checks=1  Twig Snapper
-[069] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-64.74deg  checks=4  Bramble Ramble
-[070] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-26.04deg  checks=1  Thornfield
-[071] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-20.51deg  checks=1  Pinecone Pop
-[072] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-28.02deg  checks=1  Dew Drop
-[073] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.59deg  checks=1  Canopy Climb
-[074] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-27.73deg  checks=1  Ranger's Rest
-[075] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-66.81deg  checks=4  Woodpecker Watch
-[076] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-67.74deg  checks=4  Beetle Break
-[077] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-28.51deg  checks=1  Squirrel Scout
-[078] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-65.63deg  checks=4  Hidden Hollow
-[079] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-68.54deg  checks=4  Ancient Arc
-[080] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-25.09deg  checks=1  Last Leaf
-[081] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.89deg  checks=4  Lunar Leak
-[082] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.58deg  checks=4  Crater Control
-[083] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.41deg  checks=4  Moon Shot
-[084] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.70deg  checks=4  Gravity Games
-[085] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-75.11deg  checks=4  Sea of Relief
-[086] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.65deg  checks=4  Apollo Aim
-[087] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.35deg  checks=4  Star Spray
-[088] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.54deg  checks=4  Orbit Break
-[089] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.61deg  checks=4  Cosmic Curve
-[090] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-74.64deg  checks=4  Rocket Relief
-[091] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.28deg  checks=4  Meteor Miss
-[092] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.42deg  checks=4  Comet Tail
-[093] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.90deg  checks=4  Nebula Nudge
-[094] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.35deg  checks=4  Satellite Stream
-[095] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-26.82deg  checks=1  Zero-G Whiz
-[096] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.46deg  checks=4  Space Race
-[097] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.42deg  checks=4  Galaxy Gulch
-[098] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.76deg  checks=4  Titanium Tank
-[099] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.41deg  checks=4  Asteroid Arc
-[100] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-25.77deg  checks=1  Eclipse Aim
-[101] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.37deg  checks=4  Lunar Loo
-[102] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.06deg  checks=4  Dust Devil
-[103] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.00deg  checks=4  Mare Marathon
-[104] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.30deg  checks=4  Tranquility Test
-[105] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-74.09deg  checks=4  Crater Lake
-[106] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-75.13deg  checks=4  Moonwalk
-[107] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.12deg  checks=4  Stardust Stream
-[108] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-74.05deg  checks=4  Rover Route
-[109] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.40deg  checks=4  Mission Control
-[110] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-75.02deg  checks=4  Launch Window
-[111] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.37deg  checks=4  Gravity Well
-[112] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-25.09deg  checks=1  Solar Wind
-[113] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.49deg  checks=4  Meteor Shower
-[114] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-75.05deg  checks=4  Orbital Decay
-[115] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.69deg  checks=4  Celestial Aim
-[116] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.93deg  checks=4  Deep Space Drip
-[117] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.26deg  checks=4  Lunar Eclipse
-[118] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.73deg  checks=4  Rille Runner
-[119] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-28.33deg  checks=1  Regolith Run
-[120] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.88deg  checks=4  Impact Zone
-[121] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-74.01deg  checks=4  Crater Hop
-[122] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.64deg  checks=4  Far Side
-[123] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.68deg  checks=4  New Moon
-[124] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.45deg  checks=4  Full Moon
-[125] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-73.36deg  checks=4  Blue Moon
-[126] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.91deg  checks=4  Harvest Moon
-[127] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-67.05deg  checks=4  Moonrise
-[128] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-70.42deg  checks=4  Moonbeam
-[129] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.61deg  checks=4  Moonstone
-[130] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.28deg  checks=4  Lunacy
-[131] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.91deg  checks=4  Selenite Shot
-[132] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.41deg  checks=4  Space Station
-[133] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.66deg  checks=4  Docking Bay
-[134] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.70deg  checks=4  Airlock Aim
-[135] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-73.17deg  checks=4  Payload
-[136] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.18deg  checks=4  Perigee
-[137] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.47deg  checks=4  Apogee
-[138] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-67.41deg  checks=4  Escape Velocity
-[139] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.33deg  checks=4  Trajectory
-[140] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-74.69deg  checks=4  Gravity Assist
-[141] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.56deg  checks=4  Slingshot
-[142] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-73.98deg  checks=4  Mare Nubium
-[143] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.75deg  checks=4  Mare Imbrium
-[144] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.18deg  checks=4  Mare Serenitatis
-[145] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.76deg  checks=4  Oceanus Procellarum
-[146] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.58deg  checks=4  Tycho Target
-[147] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.19deg  checks=4  Copernicus Curve
-[148] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.34deg  checks=4  Kepler Crater
-[149] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.67deg  checks=4  Aristarchus Arc
-[150] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.09deg  checks=4  Mons Huygens
+[001] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-12.37deg  checks=1  Morning Relief
+[002] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-18.56deg  checks=1  Marble Rush
+[003] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-31.23deg  checks=1  Steamy Start
+[004] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-17.06deg  checks=1  Towel Trouble
+[005] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-15.23deg  checks=1  Tap Dance
+[006] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-27.88deg  checks=1  Brush By
+[007] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-35.96deg  checks=1  Soap Sprint
+[008] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-38.92deg  checks=1  Mirror Aim
+[009] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-23.00deg  checks=1  Ceramic Curve
+[010] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-26.20deg  checks=1  Bathroom Break
+[011] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-24.65deg  checks=1  Plumbing Lesson
+[012] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-13.33deg  checks=1  Water Pressure
+[013] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-36.01deg  checks=1  Sink or Swim
+[014] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-15.68deg  checks=1  Porcelain Path
+[015] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-24.87deg  checks=1  Shower Thought
+[016] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-26.69deg  checks=1  Toothbrush Timing
+[017] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-31.50deg  checks=1  Drain the Pain
+[018] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-8.59deg  checks=1  Tile Trial
+[019] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-26.47deg  checks=1  Loo Lullaby
+[020] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-21.52deg  checks=1  Flush Forward
+[021] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-26.57deg  checks=1  Bubble Trouble
+[022] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-17.72deg  checks=1  Rinse and Repeat
+[023] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-8.48deg  checks=1  Slippery Slope
+[024] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-28.52deg  checks=1  Cabinet Clearance
+[025] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-18.74deg  checks=1  Mint Condition
+[026] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-24.45deg  checks=1  Glass Half Full
+[027] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-28.16deg  checks=1  Rubber Duck
+[028] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-27.64deg  checks=1  Steam Rising
+[029] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-16.24deg  checks=1  Bath Mat Bounce
+[030] PASS  easy    bathroom  C=4 D=8 P=1 force=1.00 angle=-15.64deg  checks=1  Last Drop
+[031] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-24.40deg  checks=1  Wilderness Break
+[032] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.79deg  checks=1  Leaf It Be
+[033] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.35deg  checks=1  Bark and Bite
+[034] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-73.99deg  checks=4  Mossy Aim
+[035] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.19deg  checks=1  Fern Gully
+[036] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-69.97deg  checks=4  Canopy Curve
+[037] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-39.44deg  checks=1  Pine Pitch
+[038] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-16.97deg  checks=1  Beaver Dam
+[039] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-75.21deg  checks=4  River Bend
+[040] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-21.64deg  checks=1  Mushroom Mile
+[041] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-34.13deg  checks=1  Clearing Shot
+[042] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-32.21deg  checks=1  Thicket Trick
+[043] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-66.42deg  checks=4  Root Canal
+[044] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-28.06deg  checks=1  Fallen Log
+[045] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-35.66deg  checks=1  Bushwhacker
+[046] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-69.52deg  checks=4  Deer Trail
+[047] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-33.15deg  checks=1  Acorn Arc
+[048] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-70.26deg  checks=4  Woodland Whiz
+[049] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-27.64deg  checks=1  Sap Time
+[050] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-20.19deg  checks=1  Branch Manager
+[051] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-30.38deg  checks=1  Forest Floor
+[052] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-26.86deg  checks=1  Campfire Call
+[053] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-19.01deg  checks=1  Trail Mix
+[054] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-71.43deg  checks=4  Oak Alley
+[055] PASS  medium  forest    C=3 D=9 P=1 force=1.00 angle=-22.11deg  checks=1  Cedar Swing
+[056] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-24.43deg  checks=1  Glass Half Full
+[057] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-25.40deg  checks=1  Rubber Duck
+[058] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-16.84deg  checks=1  Steam Rising
+[059] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-31.67deg  checks=1  Bath Mat Bounce
+[060] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-26.03deg  checks=1  Last Drop
+[061] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-22.73deg  checks=1  Morning Relief
+[062] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-72.73deg  checks=4  Marble Rush
+[063] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-32.03deg  checks=1  Steamy Start
+[064] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-21.55deg  checks=1  Towel Trouble
+[065] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-28.93deg  checks=1  Tap Dance
+[066] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-72.95deg  checks=4  Brush By
+[067] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-22.68deg  checks=1  Soap Sprint
+[068] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-34.87deg  checks=1  Mirror Aim
+[069] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-30.90deg  checks=1  Ceramic Curve
+[070] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-31.03deg  checks=1  Bathroom Break
+[071] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-23.87deg  checks=1  Plumbing Lesson
+[072] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-32.81deg  checks=1  Water Pressure
+[073] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-24.06deg  checks=1  Sink or Swim
+[074] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-66.71deg  checks=4  Porcelain Path
+[075] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-29.43deg  checks=1  Shower Thought
+[076] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-25.06deg  checks=2  Toothbrush Timing
+[077] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-35.15deg  checks=1  Drain the Pain
+[078] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-30.94deg  checks=1  Tile Trial
+[079] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-69.16deg  checks=4  Loo Lullaby
+[080] PASS  medium  bathroom  C=3 D=9 P=1 force=1.00 angle=-64.36deg  checks=4  Flush Forward
+[081] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.37deg  checks=4  Lunar Leak
+[082] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.52deg  checks=4  Crater Control
+[083] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.44deg  checks=4  Moon Shot
+[084] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.73deg  checks=4  Gravity Games
+[085] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-76.92deg  checks=4  Sea of Relief
+[086] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.31deg  checks=4  Apollo Aim
+[087] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.61deg  checks=4  Star Spray
+[088] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.26deg  checks=4  Orbit Break
+[089] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.58deg  checks=4  Cosmic Curve
+[090] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-76.38deg  checks=4  Rocket Relief
+[091] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.71deg  checks=4  Meteor Miss
+[092] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-71.55deg  checks=4  Comet Tail
+[093] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-74.37deg  checks=4  Nebula Nudge
+[094] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-67.84deg  checks=4  Satellite Stream
+[095] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-30.90deg  checks=1  Zero-G Whiz
+[096] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-68.07deg  checks=4  Space Race
+[097] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-69.49deg  checks=4  Galaxy Gulch
+[098] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-73.81deg  checks=4  Titanium Tank
+[099] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-72.64deg  checks=4  Asteroid Arc
+[100] PASS  hard    moon      C=2 D=10 P=1 force=1.00 angle=-28.86deg  checks=1  Eclipse Aim
+[101] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-23.75deg  checks=1  Forest Floor
+[102] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-70.71deg  checks=4  Campfire Call
+[103] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-69.37deg  checks=4  Trail Mix
+[104] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-68.79deg  checks=4  Oak Alley
+[105] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-75.75deg  checks=4  Cedar Swing
+[106] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-76.96deg  checks=4  Birch Please
+[107] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-70.62deg  checks=4  Puddle Jump
+[108] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-75.43deg  checks=4  Grove Groove
+[109] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-70.11deg  checks=4  Stump Session
+[110] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-76.84deg  checks=4  Wild Fern
+[111] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-72.89deg  checks=4  Nettle Nudge
+[112] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-27.04deg  checks=1  Clover Cover
+[113] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-70.86deg  checks=4  Moss Boss
+[114] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-77.02deg  checks=4  Pebble Path
+[115] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-74.30deg  checks=4  Stream Line
+[116] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-69.79deg  checks=4  Valley Vault
+[117] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-73.39deg  checks=4  Ridge Runner
+[118] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-69.33deg  checks=4  Twig Snapper
+[119] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-31.94deg  checks=1  Bramble Ramble
+[120] PASS  hard    forest    C=2 D=10 P=1 force=1.00 angle=-74.01deg  checks=4  Thornfield
+[121] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-73.84deg  checks=4  Lunar Leak
+[122] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-67.31deg  checks=4  Crater Control
+[123] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-67.43deg  checks=4  Moon Shot
+[124] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-69.99deg  checks=4  Gravity Games
+[125] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-73.03deg  checks=4  Sea of Relief
+[126] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-67.83deg  checks=4  Apollo Aim
+[127] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-64.99deg  checks=4  Star Spray
+[128] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-68.91deg  checks=4  Orbit Break
+[129] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-72.06deg  checks=4  Cosmic Curve
+[130] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-71.66deg  checks=4  Rocket Relief
+[131] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-66.75deg  checks=4  Meteor Miss
+[132] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-70.44deg  checks=4  Comet Tail
+[133] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-68.22deg  checks=4  Nebula Nudge
+[134] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-71.05deg  checks=4  Satellite Stream
+[135] PASS  expert  moon      C=2 D=10 P=1 force=1.00 angle=-73.02deg  checks=4  Zero-G Whiz
+[136] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-69.72deg  checks=4  Toothbrush Timing
+[137] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-70.62deg  checks=4  Drain the Pain
+[138] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-64.39deg  checks=4  Tile Trial
+[139] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-70.21deg  checks=4  Loo Lullaby
+[140] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-74.83deg  checks=4  Flush Forward
+[141] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-66.74deg  checks=4  Bubble Trouble
+[142] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-73.42deg  checks=4  Rinse and Repeat
+[143] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-68.93deg  checks=4  Slippery Slope
+[144] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-71.66deg  checks=4  Cabinet Clearance
+[145] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-72.56deg  checks=4  Mint Condition
+[146] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-69.94deg  checks=4  Glass Half Full
+[147] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-27.68deg  checks=1  Rubber Duck
+[148] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-71.97deg  checks=4  Steam Rising
+[149] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-71.72deg  checks=4  Bath Mat Bounce
+[150] PASS  expert  bathroom  C=2 D=10 P=1 force=1.00 angle=-70.30deg  checks=4  Last Drop
 
 ============================================================
   URINIGHT LEVEL VALIDATION
@@ -161,7 +161,7 @@ Validator: Concentration x Disposition x force x ballistic angle, swept moving o
   Solvable         : 150
   Unsolvable       : 0
   Auto-adjusted    : 0
-  Physics checks   : 397
-  Generator time   : 0.10s
+  Physics checks   : 379
+  Generator time   : 0.08s
   Result           : ALL 150 LEVELS SOLVABLE ✔
 ============================================================
