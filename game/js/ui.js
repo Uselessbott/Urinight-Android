@@ -25,7 +25,7 @@
     this.el = {};
     var ids = [
       "hud", "exitBtn", "resetBtn", "levelNumber", "levelName", "levelTier",
-      "patienceValue", "patienceFill", "missChip", "livesHearts",
+      "patienceValue", "patienceFill", "livesHearts",
       "aimHint", "fireHint",
       "menuScreen", "levelSelectScreen", "overlay", "modal", "modalX",
       "modalIcon", "modalTitle", "modalMsg", "modalStats", "modalPrimary",
@@ -266,11 +266,7 @@
       this.el.patienceValue.textContent = Math.ceil(Math.max(0, game.patienceRemaining)) + "s";
     }
 
-    var missText = game.misses + " / " + level.missLimit;
-    if (this.cache.miss !== missText) {
-      this.cache.miss = missText;
-      this.el.missChip.innerHTML = "Drops lost <strong>" + missText + "</strong>";
-    }
+    // (No drops counter in HUD; original UI only shows patience/lives/stats.)
 
     var lives = game.lives;
     if (this.cache.lives !== lives) {
@@ -470,7 +466,7 @@
     var title = lines[Math.floor(Math.random() * lines.length)];
     var msg = data.cause === "patience"
       ? "Patience ran out. The bathroom is right there…"
-      : "Too many drops missed the bowl. Aim with the dashed preview.";
+      : "The stream missed. Adjust aim, power, or the top-bar tuning.";
     this.configureModal({
       kind: "",
       icon: "!",
@@ -478,9 +474,8 @@
       msg: msg,
       stats: [
         { label: "Level", value: String(data.level.id).padStart(3, "0") },
-        { label: "Drops", value: data.hits + " / " + data.targetHits },
-        { label: "Lives", value: String(data.lives) },
-        { label: "Patience", value: Math.ceil(Math.max(0, data.patience)) + "s" }
+        { label: "Patience", value: Math.ceil(Math.max(0, data.patience)) + "s" },
+        { label: "Lives", value: String(data.lives) }
       ],
       primaryText: "Retry",
       secondaryText: "Level Select",
@@ -501,10 +496,9 @@
       title: "YOU DID IT",
       msg: last
         ? "All 150 arenas cleared. Your bladder is legendary."
-        : "The bowl is full and your dignity is intact.",
+        : "Clean hit. Your dignity is intact.",
       stats: [
         { label: "Rating", value: starStr },
-        { label: "Drops", value: data.hits + " / " + data.targetHits },
         { label: "Patience left", value: Math.ceil(data.patience) + "s" },
         { label: "Level", value: String(data.level.id).padStart(3, "0") }
       ],
@@ -525,8 +519,7 @@
       msg: "The bathroom will wait. Your patience, however, will not.",
       stats: [
         { label: "Level", value: String(g.level.id).padStart(3, "0") },
-        { label: "Patience", value: Math.ceil(g.patienceRemaining) + "s" },
-        { label: "Drops", value: g.hits + " / " + g.level.targetHits }
+        { label: "Patience", value: Math.ceil(g.patienceRemaining) + "s" }
       ],
       primaryText: "Resume",
       secondaryText: "Level Select",
@@ -543,7 +536,7 @@
       kind: "pause",
       icon: "?",
       title: "HOW TO PLAY",
-      msg: "Drag the left side to aim. Pull farther for power. Tap the right side to start or stop peeing. Tune Concentration (fall speed), Disposition (distance) and Pressure (spread) on the top bar. Reset ↻ clears the stream without losing a life — the X pauses and returns to levels.",
+      msg: "Drag the character’s upper body to aim; the arrow follows it and shows where the stream will go. Drag the arrow itself to set power — farther from the body means a faster launch. Tap the right side to start or stop peeing. Tune Concentration (fall speed), Disposition (distance) and Pressure (spread) on the top bar. Reset ↻ clears the stream without losing a life — the X pauses and returns to levels.",
       stats: [
         { label: "Goal", value: "Fill the bowl" },
         { label: "Patience", value: "Don't empty it" },

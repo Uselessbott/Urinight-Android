@@ -10,6 +10,11 @@
   var H = 720;
   var GROUND = 690;
 
+  // Aim arrow geometry. The length encodes launch power, and the same numbers
+  // are used by the input code to turn a drag along the arrow into a force.
+  var ARROW_BASE = 62;
+  var ARROW_SPAN = 104;
+
   var IMAGE_FILES = {
     bathroom: "assets/img/bg/Bathroom.png",
     forest: "assets/img/bg/Forest.png",
@@ -133,163 +138,37 @@
   };
 
   Renderer.prototype.drawBackground = function (state) {
-    var ctx = this.ctx;
     var level = state.level;
     var bg = this.images[level.background] || this.images.bathroom;
     this.cover(bg, 1);
-
-    // Original night gradient adds depth to every theme.
-    var night = this.images.night;
-    if (night) {
-      ctx.save();
-      ctx.globalAlpha = level.theme === "moon" ? 0.2 : 0.3;
-      ctx.globalCompositeOperation = "multiply";
-      this.cover(night, 1);
-      ctx.restore();
-    }
-
-    var tint = level.theme === "forest"
-      ? "rgba(20, 74, 54, 0.24)"
-      : level.theme === "moon"
-        ? "rgba(39, 40, 112, 0.26)"
-        : "rgba(26, 58, 96, 0.18)";
-    ctx.fillStyle = tint;
-    ctx.fillRect(0, 0, W, H);
-
-    // Soft ColorOS light bloom from the upper-left.
-    var glow = ctx.createRadialGradient(240, -70, 20, 240, -70, 680);
-    glow.addColorStop(0, "rgba(130, 200, 255, 0.22)");
-    glow.addColorStop(0.55, "rgba(80, 150, 230, 0.06)");
-    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
-
-    if (level.theme === "moon") this.drawStars(state);
-    if (level.theme === "forest") this.drawFireflies(state);
-    if (level.theme === "bathroom") this.drawSteam(state);
-  };
-
-  Renderer.prototype.drawStars = function (state) {
-    var ctx = this.ctx;
-    var rng = mulberry32(1000 + state.level.id * 37);
-    ctx.save();
-    for (var i = 0; i < 46; i++) {
-      var x = rng() * W;
-      var y = rng() * 430;
-      var r = 0.7 + rng() * 1.8;
-      var tw = 0.45 + 0.55 * Math.abs(Math.sin(state.elapsed * (0.35 + rng()) + i));
-      ctx.globalAlpha = 0.25 + tw * 0.55;
-      ctx.fillStyle = i % 7 === 0 ? "#9fe8ff" : "#ffffff";
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  };
-
-  Renderer.prototype.drawFireflies = function (state) {
-    var ctx = this.ctx;
-    var rng = mulberry32(2000 + state.level.id * 53);
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-    for (var i = 0; i < 18; i++) {
-      var bx = rng() * W;
-      var by = 180 + rng() * 470;
-      var x = bx + Math.sin(state.elapsed * (0.4 + rng() * 0.5) + i) * 34;
-      var y = by + Math.cos(state.elapsed * (0.3 + rng() * 0.4) + i * 2) * 22;
-      var a = 0.25 + 0.55 * Math.abs(Math.sin(state.elapsed * 1.4 + i));
-      var gg = ctx.createRadialGradient(x, y, 0, x, y, 10);
-      gg.addColorStop(0, "rgba(170, 255, 140, " + a + ")");
-      gg.addColorStop(1, "rgba(170, 255, 140, 0)");
-      ctx.fillStyle = gg;
-      ctx.beginPath();
-      ctx.arc(x, y, 10, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  };
-
-  Renderer.prototype.drawSteam = function (state) {
-    var ctx = this.ctx;
-    var rng = mulberry32(3000 + state.level.id * 71);
-    ctx.save();
-    ctx.globalAlpha = 0.08;
-    ctx.fillStyle = "#dff4ff";
-    for (var i = 0; i < 7; i++) {
-      var x = rng() * W;
-      var base = 120 + rng() * 300;
-      var y = base - ((state.elapsed * (9 + rng() * 9) + i * 70) % 260);
-      var r = 30 + rng() * 60;
-      ctx.beginPath();
-      ctx.arc(x + Math.sin(state.elapsed + i) * 18, y, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
   };
 
   Renderer.prototype.drawGround = function (state) {
     var ctx = this.ctx;
     var level = state.level;
-    var g = ctx.createLinearGradient(0, GROUND - 8, 0, H);
+    var g = ctx.createLinearGradient(0, GROUND - 6, 0, H);
     if (level.theme === "forest") {
-      g.addColorStop(0, "#153a2b");
-      g.addColorStop(1, "#071710");
+      g.addColorStop(0, "rgba(11, 31, 22, 0)");
+      g.addColorStop(0.35, "rgba(7, 23, 16, 0.55)");
+      g.addColorStop(1, "rgba(4, 14, 10, 0.9)");
     } else if (level.theme === "moon") {
-      g.addColorStop(0, "#2a2c4a");
-      g.addColorStop(1, "#0c0d1c");
+      g.addColorStop(0, "rgba(20, 21, 40, 0)");
+      g.addColorStop(0.35, "rgba(14, 15, 30, 0.55)");
+      g.addColorStop(1, "rgba(6, 7, 16, 0.9)");
     } else {
-      g.addColorStop(0, "#13293d");
-      g.addColorStop(1, "#07131f");
+      g.addColorStop(0, "rgba(10, 24, 37, 0)");
+      g.addColorStop(0.35, "rgba(6, 18, 29, 0.55)");
+      g.addColorStop(1, "rgba(3, 11, 18, 0.9)");
     }
     ctx.fillStyle = g;
     ctx.fillRect(0, GROUND - 6, W, H - GROUND + 6);
 
-    ctx.save();
-    ctx.strokeStyle = level.theme === "forest" ? "rgba(104, 229, 160, 0.55)"
-      : level.theme === "moon" ? "rgba(156, 167, 255, 0.5)"
-        : "rgba(115, 214, 255, 0.45)";
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.35)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, GROUND - 6);
     ctx.lineTo(W, GROUND - 6);
     ctx.stroke();
-
-    var rng = mulberry32(4000 + level.id * 97);
-    ctx.globalAlpha = 0.28;
-    ctx.fillStyle = ctx.strokeStyle;
-    if (level.theme === "forest") {
-      for (var i = 0; i < 90; i++) {
-        var x = rng() * W;
-        var h = 4 + rng() * 12;
-        ctx.fillRect(x, GROUND - 6 - h, 1.4, h);
-      }
-    } else if (level.theme === "moon") {
-      for (var j = 0; j < 55; j++) {
-        var cx = rng() * W;
-        var cy = GROUND + 2 + rng() * 22;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, 3 + rng() * 12, 1.5 + rng() * 3, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else {
-      ctx.strokeStyle = "rgba(150, 220, 255, 0.25)";
-      ctx.lineWidth = 1;
-      for (var k = 0; k < 8; k++) {
-        var lx = 80 + k * 160;
-        ctx.beginPath();
-        ctx.moveTo(lx, GROUND + 3);
-        ctx.lineTo(lx, H);
-        ctx.stroke();
-      }
-    }
-    ctx.restore();
-
-    // Soft contact shadow across the floor.
-    var sh = ctx.createLinearGradient(0, GROUND, 0, H);
-    sh.addColorStop(0, "rgba(0, 0, 0, 0.18)");
-    sh.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = sh;
-    ctx.fillRect(0, GROUND, W, H - GROUND);
   };
 
   Renderer.prototype.drawObstacles = function (state) {
@@ -414,109 +293,28 @@
     var t = level.toilet;
     var img = level.theme === "forest" ? this.images.bush
       : level.theme === "moon" ? this.images.crater : this.images.toilet;
-    var elapsed = state.elapsed;
 
     ctx.save();
-
-    // Aura / target glow.
-    var aura = ctx.createRadialGradient(t.x, t.y, 4, t.x, t.y, Math.max(t.w, t.h) * 1.25);
-    aura.addColorStop(0, "rgba(90, 235, 185, 0.34)");
-    aura.addColorStop(0.5, "rgba(60, 180, 255, 0.12)");
-    aura.addColorStop(1, "rgba(60, 180, 255, 0)");
-    ctx.fillStyle = aura;
-    ctx.beginPath();
-    ctx.arc(t.x, t.y, Math.max(t.w, t.h) * 1.25, 0, Math.PI * 2);
-    ctx.fill();
-
-    // The original art provides the silhouette; the glowing ellipse is the
-    // exact sensor so the hitbox is always readable in landscape.
     if (img) {
-      var iw = level.theme === "moon" ? Math.max(t.w * 1.9, t.h * 2.2) : t.w * 1.72;
+      // Draw the original sprite only (no added rings/counters/overlays).
+      // Scale is based on the level's toilet rect so placement stays diverse.
+      var iw = level.theme === "moon" ? Math.max(t.w * 2.0, t.h * 2.3) : t.w * 1.78;
       var ih = iw * (img.height / img.width);
-      ctx.globalAlpha = level.theme === "moon" ? 0.88 : 0.92;
-      ctx.drawImage(img, t.x - iw / 2, t.y - ih * 0.52, iw, ih);
+      var ix = t.x - iw / 2;
+      var iy = t.y - ih * 0.56;
+      ctx.globalAlpha = 0.98;
+      ctx.drawImage(img, ix, iy, iw, ih);
       ctx.globalAlpha = 1;
-    }
-
-    var pulse = 0.5 + 0.5 * Math.sin(elapsed * 2.4);
-    ctx.strokeStyle = "rgba(130, 255, 214, " + (0.28 + pulse * 0.3) + ")";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(t.x, t.y, t.w / 2 + 12 + pulse * 3, t.h / 2 + 10 + pulse * 3, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Outer rim.
-    var rim = ctx.createLinearGradient(t.x, t.y - t.h / 2, t.x, t.y + t.h / 2);
-    rim.addColorStop(0, "#ffffff");
-    rim.addColorStop(1, "#c9d8e8");
-    ctx.fillStyle = rim;
-    ctx.beginPath();
-    ctx.ellipse(t.x, t.y, t.w / 2, t.h / 2, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Inner bowl.
-    var bowl = ctx.createLinearGradient(t.x, t.y - t.h / 2, t.x, t.y + t.h / 2);
-    bowl.addColorStop(0, "#0c2034");
-    bowl.addColorStop(0.55, "#123f5e");
-    bowl.addColorStop(1, "#0d2b42");
-    ctx.fillStyle = bowl;
-    ctx.beginPath();
-    ctx.ellipse(t.x, t.y + 2, t.w / 2 - 10, t.h / 2 - 8, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Animated water highlight.
-    var water = ctx.createRadialGradient(t.x - t.w * 0.08, t.y + t.h * 0.08, 2, t.x, t.y + 3, t.w * 0.4);
-    water.addColorStop(0, "rgba(113, 235, 255, 0.65)");
-    water.addColorStop(0.55, "rgba(46, 146, 209, 0.22)");
-    water.addColorStop(1, "rgba(12, 52, 82, 0)");
-    ctx.fillStyle = water;
-    ctx.beginPath();
-    ctx.ellipse(t.x, t.y + 4, t.w / 2 - 12, t.h / 2 - 11, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Ripples.
-    ctx.save();
-    ctx.globalAlpha = 0.5;
-    ctx.strokeStyle = "rgba(160, 245, 255, 0.5)";
-    ctx.lineWidth = 1.4;
-    for (var r = 0; r < 2; r++) {
-      var phase = (elapsed * 0.7 + r * 0.5) % 1;
+    } else {
+      // Fallback: simple neutral target silhouette (no glowing reticle).
+      ctx.fillStyle = "rgba(235, 242, 248, 0.92)";
       ctx.beginPath();
-      ctx.ellipse(t.x, t.y + 2, 10 + phase * (t.w * 0.36), 5 + phase * (t.h * 0.3), 0, 0, Math.PI * 2);
+      ctx.ellipse(t.x, t.y, t.w / 2, t.h / 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(30, 45, 60, 0.35)";
+      ctx.lineWidth = 2;
       ctx.stroke();
     }
-    ctx.restore();
-
-    // Progress ring around the bowl.
-    var progress = state.targetHits ? clamp(state.hits / state.targetHits, 0, 1) : 0;
-    var radius = Math.max(t.w, t.h) * 0.68;
-    ctx.strokeStyle = "rgba(17, 32, 51, 0.28)";
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(t.x, t.y, radius, -Math.PI / 2, Math.PI * 1.5);
-    ctx.stroke();
-    if (progress > 0) {
-      ctx.strokeStyle = "#35e2a0";
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.arc(t.x, t.y, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
-      ctx.stroke();
-    }
-
-    // Hit counter floating above the bowl.
-    var label = state.hits + " / " + state.targetHits;
-    ctx.font = "500 18px Ubuntu, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    var lw = ctx.measureText(label).width + 26;
-    ctx.fillStyle = "rgba(8, 20, 34, 0.72)";
-    roundRect(ctx, t.x - lw / 2, t.y - t.h / 2 - 46, lw, 30, 15);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(160, 245, 255, 0.25)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = "rgba(230, 253, 255, 0.94)";
-    ctx.fillText(label, t.x, t.y - t.h / 2 - 30);
     ctx.restore();
   };
 
@@ -583,44 +381,107 @@
     ctx.restore();
   };
 
+  Renderer.prototype.arrowBase = function () { return ARROW_BASE; };
+  Renderer.prototype.arrowSpan = function () { return ARROW_SPAN; };
+  Renderer.prototype.arrowLength = function (force) {
+    return ARROW_BASE + clamp(force, 0, 1) * ARROW_SPAN;
+  };
+  Renderer.prototype.arrowHeadLength = function (force) {
+    var span = UrinightPhysics.FORCE_MAX - UrinightPhysics.FORCE_MIN;
+    var t = clamp((force - UrinightPhysics.FORCE_MIN) / span, 0, 1);
+    return 34 + t * 10;
+  };
+
+  /*
+   * The arrow is the aiming reticle *and* the power grip:
+   *  - it starts at the nozzle and points exactly where the stream will go;
+   *  - its length, head size and colour encode power;
+   *  - dragging it adjusts force only (handled in main.js).
+   * It is deliberately thick so it is easy to grab on a phone.
+   */
   Renderer.prototype.drawAimArrow = function (origin, aim) {
     var ctx = this.ctx;
     var rad = UrinightPhysics.deg2rad(aim.angle);
-    var len = 62 + aim.force * 104;
-    var ex = origin.x + Math.cos(rad) * len;
-    var ey = origin.y + Math.sin(rad) * len;
+    var ux = Math.cos(rad), uy = Math.sin(rad);
+    var len = this.arrowLength(aim.force);
+    var startX = origin.x + ux * 6;
+    var startY = origin.y + uy * 6;
+    var tipX = origin.x + ux * len;
+    var tipY = origin.y + uy * len;
+    var t = clamp((aim.force - 0.32) / 0.68, 0, 1);
+    var endR = Math.round(lerp(126, 255, t));
+    var endG = Math.round(lerp(245, 214, t));
+    var endB = Math.round(lerp(200, 120, t));
+
+    // The head grows with power; the shaft stops under it so every round cap
+    // stays hidden and the very point of the arrow is the measured tip.
+    var headLen = this.arrowHeadLength(aim.force);
+    var headHalf = 28 + t * 8;
+    var shaftLen = Math.max(0, len - headLen + 10);
+    var shaftX = origin.x + ux * shaftLen;
+    var shaftY = origin.y + uy * shaftLen;
 
     ctx.save();
-    ctx.strokeStyle = "rgba(134, 255, 213, 0.9)";
-    ctx.lineWidth = 4;
     ctx.lineCap = "round";
+
+    // Soft halo.
+    ctx.strokeStyle = "rgba(126, 245, 200, 0.15)";
+    ctx.lineWidth = 46;
     ctx.beginPath();
-    ctx.moveTo(origin.x + Math.cos(rad) * 10, origin.y + Math.sin(rad) * 10);
-    ctx.lineTo(ex, ey);
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(shaftX, shaftY);
     ctx.stroke();
 
-    ctx.translate(ex, ey);
-    ctx.rotate(rad);
-    ctx.fillStyle = "rgba(134, 255, 213, 0.95)";
+    // Dark outline keeps the arrow readable over every background.
+    ctx.strokeStyle = "rgba(4, 20, 18, 0.55)";
+    ctx.lineWidth = 30;
     ctx.beginPath();
-    ctx.moveTo(10, 0);
-    ctx.lineTo(-8, 7);
-    ctx.lineTo(-8, -7);
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(shaftX, shaftY);
+    ctx.stroke();
+
+    // Shaft: teal at low power, warm gold at full power.
+    var shaft = ctx.createLinearGradient(startX, startY, tipX, tipY);
+    shaft.addColorStop(0, "rgba(126, 245, 200, 0.95)");
+    shaft.addColorStop(1, "rgba(" + endR + ", " + endG + ", " + endB + ", 0.95)");
+    ctx.strokeStyle = shaft;
+    ctx.lineWidth = 20;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(shaftX, shaftY);
+    ctx.stroke();
+
+    // Inner highlight gives the shaft a rounded, grip-able look.
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(shaftX, shaftY);
+    ctx.stroke();
+
+    // Big arrow head; its point sits exactly at the measured tip.
+    ctx.translate(tipX, tipY);
+    ctx.rotate(rad);
+
+    ctx.fillStyle = "rgba(4, 20, 18, 0.55)";
+    ctx.beginPath();
+    ctx.moveTo(5, 0);
+    ctx.lineTo(-headLen - 6, headHalf + 9);
+    ctx.lineTo(-headLen - 6, -headHalf - 9);
     ctx.closePath();
     ctx.fill();
-    ctx.restore();
 
-    // Power tick marks.
-    ctx.save();
-    ctx.translate(origin.x, origin.y);
-    ctx.rotate(rad);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
-    for (var i = 1; i <= 5; i++) {
-      var d = 34 + i * 25;
-      var active = aim.force * 5 >= i;
-      ctx.globalAlpha = active ? 0.9 : 0.25;
-      ctx.fillRect(d, -1.5, 9, 3);
-    }
+    var head = ctx.createLinearGradient(-headLen - 6, 0, 5, 0);
+    head.addColorStop(0, "rgba(126, 245, 200, 0.98)");
+    head.addColorStop(1, "rgba(" + endR + ", " + endG + ", " + endB + ", 0.98)");
+    ctx.fillStyle = head;
+    ctx.beginPath();
+    ctx.moveTo(1, 0);
+    ctx.lineTo(-headLen - 2, headHalf);
+    ctx.lineTo(-headLen - 2, -headHalf);
+    ctx.closePath();
+    ctx.fill();
+
     ctx.restore();
   };
 

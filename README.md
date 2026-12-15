@@ -60,8 +60,8 @@ gives out.
 
 | Action | Touch | Mouse / keyboard |
 | --- | --- | --- |
-| Aim | Drag anywhere on the **left side** of the arena | Drag left |
-| Power | Pull farther from the character | Same |
+| Aim | Drag the character’s upper body; the arrow follows it | Drag the body |
+| Power | Drag the arrow itself in/out (its length is the power) | Drag the arrow |
 | Start / stop peeing | **Tap** the right side | Right side / `Space` / `Enter` |
 | Tune stats | Drag a HUD pill, or tap its `−` / `+` | Click pills / `←` `→` |
 | Reset stream | `↻` button (top right) | `R` |
@@ -85,7 +85,7 @@ while one is already active is also rejected in `beginStream()`.
   life (only an already-empty patience bar can still fail you).
 * **Exit `✕`** — stops the run and returns to **Level Selection**.
 
-Failing on misses or patience shows an overlay with **Retry** and an `✕` /
+Failing on a miss or patience shows an overlay with **Retry** and an `✕` /
 **Level Select**. Winning shows the star rating and **Next Level**.
 
 Progression, stars and audio preferences are stored in `localStorage`

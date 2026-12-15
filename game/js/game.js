@@ -36,15 +36,19 @@
       return;
     }
 
-    // Size the fixed 1280x720 stage to the largest 16:9 rectangle that fits,
-    // then let CSS transforms keep it crisp on high-DPI phones.
+    // Fill the whole screen edge-to-edge (no letterbox/pillarbox). We scale the
+    // fixed 1280x720 world to COVER the viewport; on non-16:9 phones this crops
+    // a little at the edges instead of showing black bars.
     function fit() {
-      var w = root.innerWidth;
-      var h = root.innerHeight;
-      var scale = Math.min(w / 1280, h / 720);
-      stage.style.transform = "scale(" + scale + ")";
+      var w = root.innerWidth || document.documentElement.clientWidth || 1280;
+      var h = root.innerHeight || document.documentElement.clientHeight || 720;
+      var scale = Math.max(w / 1280, h / 720);
+      stage.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
       stage.style.width = "1280px";
       stage.style.height = "720px";
+      stage.style.left = "50%";
+      stage.style.top = "50%";
+      stage.style.position = "absolute";
     }
     fit();
     root.addEventListener("resize", fit);
@@ -91,7 +95,7 @@
     renderer.load().then(function () {
       if (loading) loading.classList.add("hidden");
       if (game.state === "menu") {
-        game.ui.toast("Drag left to aim · tap right to pee", 3200);
+        game.ui.toast("Drag body to aim · pull the arrow for power", 3200);
       }
     });
   }

@@ -543,11 +543,29 @@
         // cancels the candidate so a drag never fires by accident.
         self.tap = { id: e.pointerId, x: p.x, y: p.y, t: nowMs() };
         self.pointer = null;
-      } else {
-        // Left side: aim. This never triggers a stream.
-        self.pointer = { id: e.pointerId, moved: false };
+      } else if (self.hitArrow(p)) {
+        // Grabbing the arrow changes launch power only. Movement is applied
+        // relative to where the grip started, so the arrow never jumps.
+        self.pointer = {
+          id: e.pointerId,
+          mode: "power",
+          moved: false,
+          startDist: self.nozzleDistance(p),
+          startForce: self.aim.force
+        };
         self.tap = null;
-        self.updateAim(p.x, p.y);
+      } else {
+        // Anywhere else on the left: rotate the upper body. Movement is
+        // relative to the press point, so the body (and the arrow glued to it)
+        // rotates by exactly the angle the finger travels - no snap.
+        self.pointer = {
+          id: e.pointerId,
+          mode: "angle",
+          moved: false,
+          startPointerAngle: self.nozzleAngle(p),
+          startAim: self.aim.angle
+        };
+        self.tap = null;
       }
       e.preventDefault();
     });
@@ -557,7 +575,11 @@
       var p = self.toLogical(e);
       if (self.pointer && self.pointer.id === e.pointerId) {
         self.pointer.moved = true;
-        self.updateAim(p.x, p.y);
+        if (self.pointer.mode === "power") {
+          self.updatePower(self.pointer, p.x, p.y);
+        } else {
+          self.updateAim(self.pointer, p.x, p.y);
+        }
         e.preventDefault();
       } else if (self.tap && self.tap.id === e.pointerId) {
         var dx = p.x - self.tap.x, dy = p.y - self.tap.y;
@@ -585,19 +607,65 @@
     });
   };
 
-  UrinightGame.prototype.updateAim = function (px, py) {
+  /*
+   * Is the touch on the arrow? Only the arrow itself (its visible band) is the
+   * power grip; the rest of the upper body rotates the aim. The band is kept
+   * close to what is actually drawn so the player can always tell which one
+   * they grabbed, and the fat head gets a wider tolerance than the shaft.
+   */
+  UrinightGame.prototype.hitArrow = function (p) {
+    if (!this.level || !this.renderer) return false;
+    var origin = root.UrinightPhysics.peeOrigin(this.level.character);
+    var rad = this.aim.angle * Math.PI / 180;
+    var ux = Math.cos(rad), uy = Math.sin(rad);
+    var dx = p.x - origin.x, dy = p.y - origin.y;
+    var along = dx * ux + dy * uy;
+    var perp = Math.abs(dx * uy - dy * ux);
+    var len = this.renderer.arrowLength(this.aim.force);
+    var headBase = len - this.renderer.arrowHeadLength(this.aim.force) - 6;
+    if (along <= 18 || along > len + 14) return false;
+    return perp < (along > headBase ? 48 : 26);
+  };
+
+  UrinightGame.prototype.nozzleDistance = function (p) {
+    var origin = root.UrinightPhysics.peeOrigin(this.level.character);
+    return Math.hypot(p.x - origin.x, p.y - origin.y);
+  };
+
+  UrinightGame.prototype.nozzleAngle = function (p) {
+    var origin = root.UrinightPhysics.peeOrigin(this.level.character);
+    return Math.atan2(p.y - origin.y, p.x - origin.x) * 180 / Math.PI;
+  };
+
+  /*
+   * Rotating the upper body rotates the arrow by the same delta. The aim is
+   * computed from the angle the finger has travelled since the press, which
+   * keeps the initial grab from snapping the body to the touch point.
+   */
+  UrinightGame.prototype.updateAim = function (drag, px, py) {
     if (!this.level) return;
     var origin = root.UrinightPhysics.peeOrigin(this.level.character);
-    var dx = px - origin.x;
-    var dy = py - origin.y;
-    var dist = Math.hypot(dx, dy);
-    if (dist < 12) return;
-    var angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    var dx = px - origin.x, dy = py - origin.y;
+    if (Math.hypot(dx, dy) < 12) return;
+    var pointerAngle = Math.atan2(dy, dx) * 180 / Math.PI;
+    var delta = pointerAngle - drag.startPointerAngle;
+    while (delta > 180) delta -= 360;
+    while (delta <= -180) delta += 360;
     // Keep the stream in the useful up/right quadrant while still allowing a
-    // near-horizontal or steep lob.
-    angle = clamp(angle, -88, 8);
-    this.aim.angle = angle;
-    this.aim.force = clamp(dist / 380, root.UrinightPhysics.FORCE_MIN, root.UrinightPhysics.FORCE_MAX);
+    // near-horizontal or steep lob. The upper body and the arrow share it.
+    this.aim.angle = clamp(drag.startAim + delta, -88, 8);
+  };
+
+  /*
+   * Dragging the arrow changes power only. Force follows the finger's radial
+   * travel one-to-one, so the tip stays under the thumb and the arrow visibly
+   * grows or shrinks without a jump on grab.
+   */
+  UrinightGame.prototype.updatePower = function (drag, px, py) {
+    if (!this.level || !this.renderer) return;
+    var travel = this.nozzleDistance({ x: px, y: py }) - drag.startDist;
+    var force = drag.startForce + travel / this.renderer.arrowSpan();
+    this.aim.force = clamp(force, root.UrinightPhysics.FORCE_MIN, root.UrinightPhysics.FORCE_MAX);
   };
 
   UrinightGame.prototype.bindKeys = function () {
